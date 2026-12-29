@@ -24,8 +24,8 @@
             130.01,
             9.01
           ],
-          "volume_cm3": 216.15,
-          "est_mass_pla_40pct_g": 174.2
+          "volume_cm3": 208.39,
+          "est_mass_pla_40pct_g": 168.0
         },
         "02_j1_support_ring": {
           "common": true,
@@ -40,22 +40,22 @@
         "03_L1_shoulder_column": {
           "common": false,
           "print_bbox_mm": [
+            158.02,
             92.0,
-            92.03,
-            99.37
+            87.86
           ],
-          "volume_cm3": 89.17,
-          "est_mass_pla_40pct_g": 71.9
+          "volume_cm3": 142.59,
+          "est_mass_pla_40pct_g": 114.9
         },
         "04_L2_upper_arm": {
           "common": false,
           "print_bbox_mm": [
-            220.5,
+            239.15,
             47.51,
             9.01
           ],
-          "volume_cm3": 64.97,
-          "est_mass_pla_40pct_g": 52.4
+          "volume_cm3": 66.95,
+          "est_mass_pla_40pct_g": 54.0
         },
         "05_L3_elbow_bracket": {
           "common": true,
@@ -64,8 +64,8 @@
             38.4,
             47.51
           ],
-          "volume_cm3": 28.58,
-          "est_mass_pla_40pct_g": 23.0
+          "volume_cm3": 28.16,
+          "est_mass_pla_40pct_g": 22.7
         },
         "06_L4_forearm": {
           "common": false,
@@ -74,8 +74,8 @@
             156.51,
             36.01
           ],
-          "volume_cm3": 57.04,
-          "est_mass_pla_40pct_g": 46.0
+          "volume_cm3": 56.62,
+          "est_mass_pla_40pct_g": 45.6
         },
         "07_L5_wrist_offset": {
           "common": false,
@@ -84,8 +84,8 @@
             48.65,
             36.01
           ],
-          "volume_cm3": 34.96,
-          "est_mass_pla_40pct_g": 28.2
+          "volume_cm3": 34.54,
+          "est_mass_pla_40pct_g": 27.8
         },
         "08_gripper_handle": {
           "common": true,
@@ -94,8 +94,8 @@
             116.5,
             54.1
           ],
-          "volume_cm3": 62.3,
-          "est_mass_pla_40pct_g": 50.2
+          "volume_cm3": 61.87,
+          "est_mass_pla_40pct_g": 49.9
         },
         "09_gripper_trigger": {
           "common": true,
@@ -106,6 +106,16 @@
           ],
           "volume_cm3": 8.8,
           "est_mass_pla_40pct_g": 7.1
+        },
+        "11_band_spool": {
+          "common": true,
+          "print_bbox_mm": [
+            12.03,
+            12.02,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "est_mass_pla_40pct_g": 0.7
         },
         "10_wedge_30deg": {
           "common": true,
@@ -142,8 +152,8 @@
             130.01,
             9.01
           ],
-          "volume_cm3": 216.15,
-          "est_mass_pla_40pct_g": 174.2
+          "volume_cm3": 208.39,
+          "est_mass_pla_40pct_g": 168.0
         },
         "02_j1_support_ring": {
           "common": true,
@@ -158,22 +168,22 @@
         "03_L1_shoulder_column": {
           "common": false,
           "print_bbox_mm": [
+            158.02,
             92.0,
-            92.03,
-            101.87
+            90.36
           ],
-          "volume_cm3": 89.98,
-          "est_mass_pla_40pct_g": 72.5
+          "volume_cm3": 145.35,
+          "est_mass_pla_40pct_g": 117.1
         },
         "04_L2_upper_arm": {
           "common": false,
           "print_bbox_mm": [
-            225.0,
+            246.0,
             47.51,
             9.01
           ],
-          "volume_cm3": 66.42,
-          "est_mass_pla_40pct_g": 53.5
+          "volume_cm3": 68.89,
+          "est_mass_pla_40pct_g": 55.5
         },
         "05_L3_elbow_bracket": {
           "common": true,
@@ -182,8 +192,8 @@
             38.4,
             47.51
           ],
-          "volume_cm3": 28.58,
-          "est_mass_pla_40pct_g": 23.0
+          "volume_cm3": 28.16,
+          "est_mass_pla_40pct_g": 22.7
         },
         "06_L4_forearm": {
           "common": false,
@@ -192,8 +202,8 @@
             152.01,
             36.01
           ],
-          "volume_cm3": 55.59,
-          "est_mass_pla_40pct_g": 44.8
+          "volume_cm3": 55.17,
+          "est_mass_pla_40pct_g": 44.5
         },
         "07_L5_wrist_offset": {
           "common": false,
@@ -202,8 +212,8 @@
             39.4,
             36.01
           ],
-          "volume_cm3": 29.93,
-          "est_mass_pla_40pct_g": 24.1
+          "volume_cm3": 29.51,
+          "est_mass_pla_40pct_g": 23.8
         },
         "08_gripper_handle": {
           "common": true,
@@ -212,8 +222,8 @@
             116.5,
             54.1
           ],
-          "volume_cm3": 62.3,
-          "est_mass_pla_40pct_g": 50.2
+          "volume_cm3": 61.87,
+          "est_mass_pla_40pct_g": 49.9
         },
         "09_gripper_trigger": {
           "common": true,
@@ -224,6 +234,16 @@
           ],
           "volume_cm3": 8.8,
           "est_mass_pla_40pct_g": 7.1
+        },
+        "11_band_spool": {
+          "common": true,
+          "print_bbox_mm": [
+            12.03,
+            12.02,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "est_mass_pla_40pct_g": 0.7
         },
         "10_wedge_30deg": {
           "common": true,
@@ -260,8 +280,8 @@
             130.01,
             9.01
           ],
-          "volume_cm3": 216.15,
-          "est_mass_pla_40pct_g": 174.2
+          "volume_cm3": 208.39,
+          "est_mass_pla_40pct_g": 168.0
         },
         "02_j1_support_ring": {
           "common": true,
@@ -276,22 +296,22 @@
         "03_L1_shoulder_column": {
           "common": false,
           "print_bbox_mm": [
+            158.02,
             92.0,
-            92.03,
-            101.87
+            90.36
           ],
-          "volume_cm3": 89.98,
-          "est_mass_pla_40pct_g": 72.5
+          "volume_cm3": 145.35,
+          "est_mass_pla_40pct_g": 117.1
         },
         "04_L2_upper_arm": {
           "common": false,
           "print_bbox_mm": [
-            284.5,
+            305.5,
             47.51,
             9.01
           ],
-          "volume_cm3": 85.7,
-          "est_mass_pla_40pct_g": 69.1
+          "volume_cm3": 88.17,
+          "est_mass_pla_40pct_g": 71.1
         },
         "05_L3_elbow_bracket": {
           "common": true,
@@ -300,8 +320,8 @@
             38.4,
             47.51
           ],
-          "volume_cm3": 28.58,
-          "est_mass_pla_40pct_g": 23.0
+          "volume_cm3": 28.16,
+          "est_mass_pla_40pct_g": 22.7
         },
         "06_L4_forearm": {
           "common": false,
@@ -310,8 +330,8 @@
             152.01,
             36.01
           ],
-          "volume_cm3": 55.59,
-          "est_mass_pla_40pct_g": 44.8
+          "volume_cm3": 55.17,
+          "est_mass_pla_40pct_g": 44.5
         },
         "07_L5_wrist_offset": {
           "common": false,
@@ -320,8 +340,8 @@
             39.4,
             36.01
           ],
-          "volume_cm3": 29.93,
-          "est_mass_pla_40pct_g": 24.1
+          "volume_cm3": 29.51,
+          "est_mass_pla_40pct_g": 23.8
         },
         "08_gripper_handle": {
           "common": true,
@@ -330,8 +350,8 @@
             116.5,
             54.1
           ],
-          "volume_cm3": 62.3,
-          "est_mass_pla_40pct_g": 50.2
+          "volume_cm3": 61.87,
+          "est_mass_pla_40pct_g": 49.9
         },
         "09_gripper_trigger": {
           "common": true,
@@ -343,16 +363,26 @@
           "volume_cm3": 8.8,
           "est_mass_pla_40pct_g": 7.1
         },
+        "11_band_spool": {
+          "common": true,
+          "print_bbox_mm": [
+            12.03,
+            12.02,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "est_mass_pla_40pct_g": 0.7
+        },
         "04a_L2_upper_arm_splitA": {
           "common": false,
           "optional_split_for_220mm_bed": true,
           "print_bbox_mm": [
-            160.25,
-            47.51,
+            181.25,
+            36.01,
             9.01
           ],
-          "volume_cm3": 43.49,
-          "est_mass_pla_40pct_g": 35.1
+          "volume_cm3": 46.38,
+          "est_mass_pla_40pct_g": 37.4
         },
         "04b_L2_upper_arm_splitB": {
           "common": false,
@@ -362,8 +392,8 @@
             47.51,
             9.01
           ],
-          "volume_cm3": 41.68,
-          "est_mass_pla_40pct_g": 33.6
+          "volume_cm3": 41.26,
+          "est_mass_pla_40pct_g": 33.3
         },
         "10_wedge_30deg": {
           "common": true,
@@ -400,8 +430,8 @@
             130.01,
             9.01
           ],
-          "volume_cm3": 216.15,
-          "est_mass_pla_40pct_g": 174.2
+          "volume_cm3": 208.39,
+          "est_mass_pla_40pct_g": 168.0
         },
         "02_j1_support_ring": {
           "common": true,
@@ -416,22 +446,22 @@
         "03_L1_shoulder_column": {
           "common": false,
           "print_bbox_mm": [
+            158.02,
             92.0,
-            92.03,
-            101.87
+            90.36
           ],
-          "volume_cm3": 89.98,
-          "est_mass_pla_40pct_g": 72.5
+          "volume_cm3": 145.35,
+          "est_mass_pla_40pct_g": 117.1
         },
         "04_L2_upper_arm": {
           "common": false,
           "print_bbox_mm": [
-            284.5,
+            305.5,
             47.51,
             9.01
           ],
-          "volume_cm3": 85.7,
-          "est_mass_pla_40pct_g": 69.1
+          "volume_cm3": 88.17,
+          "est_mass_pla_40pct_g": 71.1
         },
         "05_L3_elbow_bracket": {
           "common": true,
@@ -440,8 +470,8 @@
             38.4,
             47.51
           ],
-          "volume_cm3": 28.58,
-          "est_mass_pla_40pct_g": 23.0
+          "volume_cm3": 28.16,
+          "est_mass_pla_40pct_g": 22.7
         },
         "06_L4_forearm": {
           "common": false,
@@ -450,8 +480,8 @@
             152.01,
             36.01
           ],
-          "volume_cm3": 55.59,
-          "est_mass_pla_40pct_g": 44.8
+          "volume_cm3": 55.17,
+          "est_mass_pla_40pct_g": 44.5
         },
         "07_L5_wrist_offset": {
           "common": false,
@@ -460,8 +490,8 @@
             39.4,
             36.01
           ],
-          "volume_cm3": 29.93,
-          "est_mass_pla_40pct_g": 24.1
+          "volume_cm3": 29.51,
+          "est_mass_pla_40pct_g": 23.8
         },
         "08_gripper_handle": {
           "common": true,
@@ -470,8 +500,8 @@
             116.5,
             54.1
           ],
-          "volume_cm3": 62.3,
-          "est_mass_pla_40pct_g": 50.2
+          "volume_cm3": 61.87,
+          "est_mass_pla_40pct_g": 49.9
         },
         "09_gripper_trigger": {
           "common": true,
@@ -483,16 +513,26 @@
           "volume_cm3": 8.8,
           "est_mass_pla_40pct_g": 7.1
         },
+        "11_band_spool": {
+          "common": true,
+          "print_bbox_mm": [
+            12.03,
+            12.02,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "est_mass_pla_40pct_g": 0.7
+        },
         "04a_L2_upper_arm_splitA": {
           "common": false,
           "optional_split_for_220mm_bed": true,
           "print_bbox_mm": [
-            160.25,
-            47.51,
+            181.25,
+            36.01,
             9.01
           ],
-          "volume_cm3": 43.49,
-          "est_mass_pla_40pct_g": 35.1
+          "volume_cm3": 46.38,
+          "est_mass_pla_40pct_g": 37.4
         },
         "04b_L2_upper_arm_splitB": {
           "common": false,
@@ -502,8 +542,8 @@
             47.51,
             9.01
           ],
-          "volume_cm3": 41.68,
-          "est_mass_pla_40pct_g": 33.6
+          "volume_cm3": 41.26,
+          "est_mass_pla_40pct_g": 33.3
         },
         "10_wedge_30deg": {
           "common": true,

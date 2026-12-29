@@ -26,6 +26,8 @@ Verified FEETECH STS3215 mechanical dimensions (measured from TheRobotStudio/SO-
     lx = ±10.25 mm (pitch 20.5 mm), ly = -8.30 mm and -32.80 mm (pitch 24.5 mm), 2.0 mm shoulder
   - Back 5264-3P dual connector window: lx in [-10.0, +10.0], ly in [-20.0, -8.5] (through-slot)
   - Back idler shaft boss relief: centered on shaft (0, 0), dia 7.6 mm through back face
+  - Raised pad on the back face: lx = ±9.20 mm, ly in [-29.90, -16.60], 1.8 mm high
+    (cleared by an 18.9 x 13.8 x 2.4 mm pocket, otherwise the servo cannot seat flat)
 
 Assembly coordinate convention:
   +Y : Up (J1 vertical axis; corresponds to FANUC +Z)
@@ -105,6 +107,7 @@ COMMON_PART_NAMES = (
     "08_gripper_handle",
     "09_gripper_trigger",
     "10_wedge_30deg",
+    "11_band_spool",
 )
 
 
@@ -148,6 +151,7 @@ def build_params(alpha: Optional[float] = None, model: str = "crx10ia"):
     HORN_HOLE_R = 3.3 / 2   # M3 clearance hole
     HORN_CB_R = 6.2 / 2     # M3 head / driver clearance
     HORN_SHOULDER = 3.0     # 3.0 mm shoulder -> M3x6 engages 3.0 mm into aluminum/POM horn
+    J2_HORN_SHOULDER = 7.0  # J2 also carries the band load, so 7.0 mm there -> M3x10 engages 3.0 mm
 
     # Back case mounting screws: 4x M2x6 TAP (included with STS3215)
     # Measured from STS3215_03a.step: lx = ±10.25, ly = -8.30 and -32.80
@@ -157,6 +161,12 @@ def build_params(alpha: Optional[float] = None, model: str = "crx10ia"):
     BODY_HOLE_R = 2.35 / 2  # M2 clearance hole
     BODY_CB_R = 4.6 / 2     # M2 pan-head / driver clearance
     BODY_SHOULDER = 2.0     # 2.0 mm shoulder -> M2x6 engages 4.0 mm into PA+GF case
+
+    # Raised pad on the case back (measured from STS3215_03a.step)
+    PAD_W, PAD_L, PAD_H = 18.4, 13.3, 1.8   # local x, local y, height above the back face
+    PAD_LY = -23.27                         # pad centre along the body
+    PAD_CLEAR = 0.25                        # clearance per side
+    PAD_POCKET = 2.4                        # pocket depth (0.6 mm under the pad)
 
     # J1 mounting & large-radius thrust support ring
     J1_HORN_Y = DFH                        # 34.60 mm above base top Y=0
@@ -177,6 +187,25 @@ def build_params(alpha: Optional[float] = None, model: str = "crx10ia"):
     BASE_T = 9.0     # Y in [-9.0, 0.0]
     BASE_M5_X = 82.0 # 164 mm pitch
     BASE_M5_Z = 52.0 # 104 mm pitch
+
+    # Cable grooves under the base, so that it can also stand flat on a desk
+    GROOVE_D = 6.0      # depth from the underside (3.0 mm of plate stays above it)
+    GROOVE_W = 10.0     # fits two 5264-3P cables side by side
+    OUTLET_W, OUTLET_L = 14.0, 9.0  # passes a 5264-3P plug
+
+    # J2 gravity compensation: rubber bands from a tail on L2 (opposite the arm) down to a
+    # hook on L1. The bands shorten as the arm rises, so their moment follows the arm's weight.
+    TAIL_R = 8.0        # tail tip radius
+    # J2 axis to tail pin: 31 mm, or less where the arm sits lower, so the tail clears the L1 sole
+    TAIL_C = min(31.0, D1 - DFH - T - TAIL_R - 3.0)
+    SPOOL_SEAT = 1.0    # spool base sits this deep in the tail
+    HOOK_Z = 28.0       # hook is this far forward of the J2 axis, which also offsets the forearm
+    HOOK_W = 10.0       # hook bar width
+    HOOK_H = 14.0       # hook bar height (the rail is 5 mm higher)
+    HOOK_X0 = 79.6      # free end of the hook bar (2 mm outside L2)
+    HOOK_X1 = 97.0      # hook bar meets its rail
+    HOOK_X2 = 112.0     # outer edge of the rail
+    NECK_HW = 14.0      # half-width of the neck where L2 passes over it
 
     # Derived joint frames in assembly coordinates
     Y_ARM = D1
@@ -319,7 +348,7 @@ def make_band_pin_y(x, y_base, z, height=12.0, flat_x=None):
     return pin
 
 
-def make_sts3215_cutout(cfg, origin, z_dir, y_dir, mode="both"):
+def make_sts3215_cutout(cfg, origin, z_dir, y_dir, mode="both", horn_shoulder=None):
     """Boolean subtraction volume for a FEETECH STS3215 servo.
     mode:
       'horn' : 4x M3x6 horn screws (45-deg PCD 14 mm) + central M3 screw head relief
@@ -331,6 +360,8 @@ def make_sts3215_cutout(cfg, origin, z_dir, y_dir, mode="both"):
     DTOP, DBOT, HORN_R = cfg["DTOP"], cfg["DBOT"], cfg["HORN_R"]
     HO = cfg["HORN_OFFSET"]
     H_R, H_CB, H_SH = cfg["HORN_HOLE_R"], cfg["HORN_CB_R"], cfg["HORN_SHOULDER"]
+    if horn_shoulder is not None:
+        H_SH = horn_shoulder
     B_LX, B_YN, B_YF = cfg["BODY_LX"], cfg["BODY_LY_NEAR"], cfg["BODY_LY_FAR"]
     B_R, B_CB, B_SH = cfg["BODY_HOLE_R"], cfg["BODY_CB_R"], cfg["BODY_SHOULDER"]
 
@@ -360,6 +391,14 @@ def make_sts3215_cutout(cfg, origin, z_dir, y_dir, mode="both"):
         # Rear idler shaft boss clearance hole (Ø6 mm boss protrudes 2.4 mm past back face -DFH)
         solids.append(make_cyl(f.p(0, 0, -DFH + 1.0), f.p(0, 0, -DFH - 5.0), 3.8))
 
+        # Pocket for the raised pad on the case back
+        pd = cfg["PAD_POCKET"]
+        solids.append(
+            cq.Workplane(f.plane(lz_offset=-DFH - pd / 2.0 + 0.05)).center(0.0, cfg["PAD_LY"]).box(
+                cfg["PAD_W"] + 2 * cfg["PAD_CLEAR"], cfg["PAD_L"] + 2 * cfg["PAD_CLEAR"], pd + 0.1
+            )
+        )
+
     if mode in ("horn", "both"):
         # 4x M3x6 machine screws on 45-deg PCD 14.00 mm (±4.95, ±4.95)
         for lx in (-HO, HO):
@@ -376,7 +415,8 @@ def make_sts3215_cutout(cfg, origin, z_dir, y_dir, mode="both"):
 
 
 def make_sts3215_visual(cfg, origin, z_dir, y_dir):
-    """Exact 1:1 visual/collision reference model of an STS3215 servo (45.4x24.8x31.8 + Ø20 horn + rear idler)."""
+    """Exact 1:1 visual/collision reference model of an STS3215 servo
+    (45.4x24.8x31.8 + Ø20 horn + rear idler + raised pad on the back)."""
     f = LocalFrame(origin, z_dir, y_dir)
     DW, DL, DH, DHORN, DFH = cfg["DW"], cfg["DL"], cfg["DH"], cfg["DHORN"], cfg["DFH"]
     DTOP, DBOT = cfg["DTOP"], cfg["DBOT"]
@@ -384,7 +424,18 @@ def make_sts3215_visual(cfg, origin, z_dir, y_dir):
     body = cq.Workplane(pl_body).center(0, (DTOP - DBOT) / 2.0).box(DW, DL, DH)
     horn = make_cyl(f.p(0, 0, -DHORN), f.p(0, 0, 0.0), 10.0)
     rear_boss = make_cyl(f.p(0, 0, -DFH - 2.4), f.p(0, 0, -DFH), 3.0)
-    return body.union(horn).union(rear_boss)
+    pad = cq.Workplane(f.plane(lz_offset=-DFH - cfg["PAD_H"] / 2.0 + 0.05)).center(0.0, cfg["PAD_LY"]).box(
+        cfg["PAD_W"], cfg["PAD_L"], cfg["PAD_H"] + 0.1
+    )
+    return body.union(horn).union(rear_boss).union(pad)
+
+
+def tail_hull_points(cfg):
+    """(Z, Y - Y_ARM) corners of the tangent hull between the L2 end disc and the tail tip."""
+    R, c, r = cfg["R"], cfg["TAIL_C"], cfg["TAIL_R"]
+    nz = (R - r) / c
+    ny = math.sqrt(1.0 - nz * nz)
+    return [(R * nz, R * ny), (-c + r * nz, r * ny), (-c + r * nz, -r * ny), (R * nz, -R * ny)]
 
 
 # ---------------------------------------------------------------------------
@@ -422,6 +473,18 @@ def build_base(cfg):
     for tx in (64.0, 76.0):
         for tz in (-24.0, 24.0):
             cuts.append(make_box(tx - 1.5, tx + 1.5, -BT - 1.0, 1.0, tz - 4.5, tz + 4.5))
+
+    # Underside cable grooves from the J1 connector window. The -X one leads the J2 cable up beside
+    # the ring; the diagonal one leads the driver-board cable up between two ring legs.
+    y0, y1 = -BT - 1.0, -BT + cfg["GROOVE_D"]
+    gw, ow, ol = cfg["GROOVE_W"], cfg["OUTLET_W"], cfg["OUTLET_L"]
+    zc = 15.6
+    cuts.append(make_box(-61.0, 16.0, y0, y1, zc - 4.9, zc + 4.9))
+    cuts.append(make_box(-61.0 - ol / 2, -61.0 + ol / 2, -BT - 1.0, 1.0, zc - ow / 2, zc + ow / 2))
+    diag = cq.Workplane(cq.Plane(origin=(0, y0, 0), xDir=(1, 0, 1), normal=(0, 1, 0)))
+    r0, r1 = zc * math.sqrt(2.0), 43.0 * math.sqrt(2.0)
+    cuts.append(diag.center((r0 + r1) / 2, 0).rect(r1 - r0, gw).extrude(y1 - y0))
+    cuts.append(diag.center(r1, 0).rect(ol, ow).extrude(BT + 2.0))
 
     # Front (+Z) zero-pose indicator notch
     cuts.append(make_box(-2.5, 2.5, -1.5, 1.0, D / 2 - 7.0, D / 2 + 1.0))
@@ -465,7 +528,7 @@ def build_ring(cfg):
 def build_l1(cfg):
     """03_L1_shoulder_column: J1 horn -> J2 STS3215 carrier.
     J2 motor uses y_dir=(0,-1,0) so its 35.2 mm rear body extends UPWARD (+Y), clearing the L1 sole
-    plate cleanly while raising the top J2 gravity-compensation pin for higher leverage.
+    plate cleanly. The sole reaches out under L2 to a hook for the J2 gravity-compensation bands.
     Twin side gussets at |Z|=14.0..18.0 completely clear J1 M3 horn screws (|Z|<=8.1) and J2 M2 body screws (|Z|<=12.6)."""
     T, R = cfg["T"], cfg["R"]
     J1Y, Y_ARM, DBOT = cfg["J1_HORN_Y"], cfg["Y_ARM"], cfg["DBOT"]
@@ -480,8 +543,9 @@ def build_l1(cfg):
     # Twin side gussets at Z = [-18.0, -14.0] and [+14.0, +18.0] (4 mm thick each)
     # J2 body M2 screws sit at Z = ±10.25 (counterbore outer edge |Z| = 12.55 < 14.0 -> 100% clear!)
     # J1 horn M3 screws sit at Z = ±4.95 (counterbore outer edge |Z| = 8.05 < 14.0 -> 100% clear!)
-    gusset_top_y = min(col_top_y - 10.0, J1Y + T + 48.0)
-    pts_2d = [(-14.0, J1Y + T - 0.5), (X1 - T + 0.5, J1Y + T - 0.5), (X1 - T + 0.5, gusset_top_y)]
+    # They run to the top of the column: the J2 bands pull outside L2 and so bend the column sideways,
+    # which it could not take alone where the connector window and the pad pocket cut through it.
+    pts_2d = [(-14.0, J1Y + T - 0.5), (X1 - T + 0.5, J1Y + T - 0.5), (X1 - T + 0.5, col_top_y), (X1 - T - 14.0, col_top_y)]
     gusset_pos = (
         cq.Workplane(cq.Plane(origin=(0, 0, 14.0), xDir=(1, 0, 0), normal=(0, 0, 1)))
         .polyline(pts_2d).close().extrude(R - 14.0)
@@ -491,16 +555,37 @@ def build_l1(cfg):
         .polyline(pts_2d).close().extrude(R - 14.0)
     )
 
-    j2_pin = make_band_pin_y(X1 - T / 2.0, col_top_y - 0.5, 0.0, height=12.0)
+    # Band hook: neck under L2, rail outside it, and a hook bar whose free end faces L2.
+    # Bands slip on from the free end and pass under the bar; its wider tip keeps them on.
+    hz, hw, nw = cfg["HOOK_Z"], cfg["HOOK_W"] / 2.0, cfg["NECK_HW"]
+    hx0, hx1, hx2 = cfg["HOOK_X0"], cfg["HOOK_X1"], cfg["HOOK_X2"]
+    y0, y1 = J1Y, J1Y + T
+    neck = make_box(X1 - T, hx2 - 4.0, y0, y1 + 1.0, -nw, nw)
+    rib_top = Y_ARM - cfg["DTOP"] - 8.0
+    # Rib from the column down to the neck, clear of the J2 servo above and the L2 tail beyond it
+    rib = (
+        cq.Workplane(cq.Plane(origin=(0, 0, -R), xDir=(1, 0, 0), normal=(0, 0, 1)))
+        .polyline([(X1 - 1.0, y0), (cfg["X2H"] - 2.0, y0), (cfg["X2H"] - 2.0, y1), (X1 - 1.0, rib_top)]).close().extrude(2 * R)
+    )
+    arm_out = make_box(hx1, hx2, y0, y1 + 1.0, -nw, nw).edges("|Y and >X and <Z").fillet(4.0)
+    rail = make_box(hx1, hx2, y0, y0 + cfg["HOOK_H"] + 5.0, -nw + 8.0, hz + hw + 6.0).edges("|Y and >X and >Z").fillet(4.0)
+    bar = make_box(hx0, hx1 + 1.0, y0, y0 + cfg["HOOK_H"], hz - hw, hz + hw).edges("|X").chamfer(1.5)
+    tip = make_box(hx0, hx0 + 2.0, y0, y0 + cfg["HOOK_H"], hz - hw - 2.0, hz + hw + 2.0)
+    frame = neck.union(arm_out).union(rail).edges(cq.selectors.NearestToPointSelector((hx1, y0 + 3.0, nw))).fillet(5.0)
+    root = make_triangle_prism_y(y0, y0 + cfg["HOOK_H"], [
+        (hx1 + 0.5, hz - hw - 7.5), (hx1 + 0.5, hz + hw + 5.5), (hx1, hz + hw + 5.0),
+        (hx1 - 5.0, hz + hw - 0.0), (hx1 - 7.0, hz - hw + 0.0), (hx1, hz - hw - 7.0)])
+    hook = rib.union(frame).union(root).union(bar).union(tip)
 
-    body = sole.union(sole_ext).union(col).union(gusset_pos).union(gusset_neg).union(j2_pin)
+    body = sole.union(sole_ext).union(col).union(gusset_pos).union(gusset_neg).union(hook)
     body = body.cut(make_sts3215_cutout(cfg, *cfg["motors"]["J1"], mode="horn"))
     body = body.cut(make_sts3215_cutout(cfg, *cfg["motors"]["J2"], mode="body"))
     return body
 
 
 def build_l2(cfg):
-    """04_L2_upper_arm: J2 horn -> J3 STS3215 carrier (axis-to-axis length A2)."""
+    """04_L2_upper_arm: J2 horn -> J3 STS3215 carrier (axis-to-axis length A2), with a tail behind
+    the J2 axis that carries the gravity-compensation band spool on its outer face."""
     T, R = cfg["T"], cfg["R"]
     X2H, Y_ARM, YLO, YHI, Z3 = cfg["X2H"], cfg["Y_ARM"], cfg["YLO"], cfg["YHI"], cfg["Z3"]
 
@@ -510,19 +595,47 @@ def build_l2(cfg):
         .union(make_cyl((X2H, Y_ARM, Z3), (X2H + T, Y_ARM, Z3), R))
     )
 
+    # Tail for the gravity-compensation bands. An M4x25 button-head screw (head recessed in the
+    # inner face, clear of the J2 servo) holds 11_band_spool in a shallow seat on the outer face.
+    c, r = cfg["TAIL_C"], cfg["TAIL_R"]
+    tail = make_prism_x(X2H, X2H + T, [(z, Y_ARM + y) for z, y in tail_hull_points(cfg)]).union(
+        make_cyl((X2H, Y_ARM, -c), (X2H + T, Y_ARM, -c), r)
+    )
+
     pin_offset = min(46.0, Z3 * 0.24)
-    pin_j2 = make_band_pin_y(X2H + T / 2.0, YHI - 0.5, pin_offset, height=12.0, flat_x=X2H)
     pin_j3 = make_band_pin_y(X2H + T / 2.0, YHI - 0.5, Z3 - pin_offset, height=12.0, flat_x=X2H)
-    plate = plate.union(pin_j2).union(pin_j3)
+    plate = plate.union(tail).union(pin_j3)
+    plate = plate.cut(make_cyl((X2H - 1.0, Y_ARM, -c), (X2H + T + 1.0, Y_ARM, -c), 4.4 / 2))
+    plate = plate.cut(make_cyl((X2H - 1.0, Y_ARM, -c), (X2H + 2.4, Y_ARM, -c), 8.2 / 2))
+    plate = plate.cut(make_cyl((X2H + T - cfg["SPOOL_SEAT"], Y_ARM, -c), (X2H + T + 1.0, Y_ARM, -c), 12.3 / 2))
 
     # Cable-tie slots along arm center
     for zc in (Z3 * 0.36, Z3 * 0.62):
         for dy in (-8.5, 8.5):
             plate = plate.cut(make_box(X2H - 1.0, X2H + T + 1.0, Y_ARM + dy - 1.8, Y_ARM + dy + 1.8, zc - 3.0, zc + 3.0))
 
-    plate = plate.cut(make_sts3215_cutout(cfg, *cfg["motors"]["J2"], mode="horn"))
+    plate = plate.cut(make_sts3215_cutout(cfg, *cfg["motors"]["J2"], mode="horn", horn_shoulder=cfg["J2_HORN_SHOULDER"]))
     plate = plate.cut(make_sts3215_cutout(cfg, *cfg["motors"]["J3"], mode="body"))
     return plate
+
+
+def build_band_spool(cfg):
+    """11_band_spool (common across all 4 CRX models): holds the J2 gravity-compensation bands.
+    Separate from L2 so that the M4 screw through it carries the lasting band load, not the bond
+    between printed layers."""
+    x0, y, z = cfg["X2H"] + cfg["T"] - cfg["SPOOL_SEAT"], cfg["Y_ARM"], -cfg["TAIL_C"]
+
+    def cone(x, r0, r1, h):
+        return cq.Workplane("XY").add(cq.Solid.makeCone(r0, r1, h, cq.Vector(x, y, z), cq.Vector(1, 0, 0)))
+
+    body = (
+        make_cyl((x0, y, z), (x0 + 15.5, y, z), 4.5)
+        .union(make_cyl((x0, y, z), (x0 + 1.0, y, z), 6.0))
+        .union(cone(x0 + 1.0, 6.0, 4.5, 1.5))
+        .union(cone(x0 + 13.0, 4.5, 6.0, 1.5))
+        .union(make_cyl((x0 + 14.5, y, z), (x0 + 15.5, y, z), 6.0))
+    )
+    return body.cut(make_cyl((x0 - 1.0, y, z), (x0 + 17.0, y, z), 4.4 / 2))
 
 
 def build_l2_split_pair(cfg):
@@ -536,7 +649,7 @@ def build_l2_split_pair(cfg):
     x_mid = X2H + T / 2.0
 
     # Part A (J2 side): Z <= z_mid - lap full thickness, plus lower-X half (X <= x_mid) across lap
-    mask_a = make_box(X2H - 5.0, X2H + T + 5.0, YLO - 20.0, YHI + 25.0, -R - 5.0, z_mid - lap).union(
+    mask_a = make_box(X2H - 5.0, X2H + T + 20.0, YLO - 20.0, YHI + 25.0, -cfg["TAIL_C"] - 12.0, z_mid - lap).union(
         make_box(X2H - 5.0, x_mid, YLO - 20.0, YHI + 25.0, z_mid - lap - 0.1, z_mid + lap)
     )
     # Part B (J3 side): Z >= z_mid + lap full thickness, plus upper-X half (X >= x_mid) across lap
@@ -839,6 +952,7 @@ PART_BUILDERS = [
     ("07_L5_wrist_offset", build_l5, (90, 0, 0)),
     ("08_gripper_handle", build_gripper_handle, (0, -90, 0)),
     ("09_gripper_trigger", build_gripper_trigger, (0, -90, 0)),
+    ("11_band_spool", build_band_spool, (0, -90, 0)),
 ]
 
 PART_COLORS = {
@@ -851,6 +965,7 @@ PART_COLORS = {
     "07_L5_wrist_offset": cq.Color(0.16, 0.64, 0.36, 1.0),
     "08_gripper_handle": cq.Color(0.20, 0.46, 0.80, 1.0),
     "09_gripper_trigger": cq.Color(0.90, 0.28, 0.20, 1.0),
+    "11_band_spool": cq.Color(0.88, 0.45, 0.10, 1.0),
 }
 
 
@@ -916,7 +1031,7 @@ def export_model(model: str, alpha: Optional[float], out_root: Path):
         print(f"  {name:24s} {tag:22s} | {bb.xlen:6.1f} x {bb.ylen:6.1f} x {bb.zlen:5.1f} mm | {vol_cm3:5.1f} cm3")
 
     # Export optional 2-piece split L2 whenever L2 exceeds 240 mm (for 220x220 mm printers)
-    if (cfg["A2"] + 2.0 * cfg["R"]) > 240.0:
+    if (cfg["A2"] + 2.0 * cfg["R"]) > 240.0:  # link length only: the tail does not count here
         l2a, l2b = build_l2_split_pair(cfg)
         for sname, sshape, srot in [
             ("04a_L2_upper_arm_splitA", l2a, (0, -90, 0)),
