@@ -5,10 +5,13 @@ Verifies ALL 4 supported models (crx5ia, crx10ia, crx10ia_l, crx20ia_l):
   1. STL mesh integrity (watertight, single component, Z=0 bed contact, print-bed check)
   2. Kinematic isomorphism vs official FANUC URDF (< 1e-4 mm error on every axis & offset)
   3. Straight-line screwdriver access for ALL 56 screws (7x 4 M3 horn + 7x 4 M2 back case)
-  4. B-Rep interference: home pose, J1..J6 360-deg sweeps, trigger 0..+35 deg squeeze,
-     return-spring stretch, and 30-deg wedge M5 alignment
+  4. B-Rep interference: home pose (servo model includes the raised pad on its back),
+     J1 and J3..J6 360-deg sweeps, J2 over the range that the base allows, trigger 0..+35 deg
+     squeeze, return-spring stretch, and 30-deg wedge M5 alignment
      (the bolted joint of the split L2 is not checked)
-  5. Static gravity moment estimation (55 g STS3215 x 6 moving servos + links)
+     Cable grooves: a cable-sized path from the J1 connector window to both outlets
+  5. Static gravity moment estimation (55 g STS3215 x 6 moving servos + links) and the moment of
+     the J2 rubber bands (rubber stiffness is assumed, so the band count is only a start value)
   6. Generates comparison & detail inspection renders
 """
 
@@ -23,6 +26,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 import numpy as np
+from scipy.spatial import ConvexHull
 import trimesh
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -94,6 +98,37 @@ def inter_vol(s1, s2):
         return float(s1.intersect(s2).Volume())
     except Exception:
         return 0.0
+
+
+# One #16 rubber band (60 mm folded, 1.1 x 1.1 mm section), passed under the hook with both ends on
+# the spool, so it goes round spool and hook twice. Neo-Hookean natural rubber; the shear modulus is
+# an assumed typical value.
+BAND_LOOP_MM = 120.0
+BAND_SECTION_MM2 = 1.1 * 1.1
+BAND_G_MPA = 0.4
+
+
+def band_path_mm(cfg, arm_deg):
+    """Length of a taut loop once round the spool and the hook bar. arm_deg: upper arm from the J1
+    axis, forward positive."""
+    t = math.radians(arm_deg)
+    a = np.linspace(0.0, 2.0 * math.pi, 180, endpoint=False)
+    spool = np.column_stack([-math.sin(t) * cfg["TAIL_C"] + 5.0 * np.cos(a),
+                             -math.cos(t) * cfg["TAIL_C"] + 5.0 * np.sin(a)])      # (Z, Y) about J2
+    y0 = cfg["J1_HORN_Y"] - cfg["Y_ARM"]
+    z0, z1 = cfg["HOOK_Z"] - cfg["HOOK_W"] / 2.0, cfg["HOOK_Z"] + cfg["HOOK_W"] / 2.0
+    bar = np.array([[z0, y0], [z1, y0], [z1, y0 + cfg["HOOK_H"]], [z0, y0 + cfg["HOOK_H"]]])
+    return float(ConvexHull(np.vstack([spool, bar])).area)   # .area is the perimeter in 2D
+
+
+def band_state(cfg, arm_deg):
+    """(stretch ratio, arm-raising moment of one band at J2 in N*m)"""
+    lam = 2.0 * band_path_mm(cfg, arm_deg) / BAND_LOOP_MM
+    if lam <= 1.0:
+        return lam, 0.0
+    tension = BAND_SECTION_MM2 * BAND_G_MPA * (lam - 1.0 / lam ** 2)
+    slope = (band_path_mm(cfg, arm_deg + 0.5) - band_path_mm(cfg, arm_deg - 0.5)) / math.radians(1.0)
+    return lam, 2.0 * tension * slope / 1000.0
 
 
 def verify_model(model: str, out_root: Path):
@@ -184,12 +219,13 @@ def verify_model(model: str, out_root: Path):
         f = gen.LocalFrame(*cfg["motors"][mname])
         m_horn, m_body = asm_meshes[horn_part], asm_meshes[body_part]
         h_ok, b_ok, details = True, True, []
+        shoulder = cfg["J2_HORN_SHOULDER"] if mname == "J2" else cfg["HORN_SHOULDER"]
         for lx in (-ho, ho):
             for ly in (-ho, ho):
                 for rx, ry in [(0, 0), (2.2, 0), (-2.2, 0), (0, 2.2), (0, -2.2)]:
                     start = np.array(f.p(lx + rx, ly + ry, 180.0))
                     locs, _, _ = m_horn.ray.intersects_location([start], [-f.z], multiple_hits=True)
-                    if any(float(np.dot(pt - f.o, f.z)) > cfg["HORN_SHOULDER"] + 0.35 for pt in locs):
+                    if any(float(np.dot(pt - f.o, f.z)) > shoulder + 0.35 for pt in locs):
                         h_ok = False
                         details.append(f"BLOCKED {mname} M3 horn ({lx},{ly}) on {horn_part}")
                         break
@@ -242,7 +278,11 @@ def verify_model(model: str, out_root: Path):
     Y_ARM, Z3, Z4H, Z5, X6, Z6H = cfg["Y_ARM"], cfg["Z3"], cfg["Z4H"], cfg["Z5"], cfg["X6"], cfg["Z6H"]
     angs = list(range(-180, 181, 30))
     sweep("J1_360", [S["03_L1_shoulder_column"], MS["J2"]], [S["01_base"], S["02_j1_support_ring"], MS["J1"]], (0, 0, 0), (0, 1, 0), angs)
-    sweep("J2_360", [S["04_L2_upper_arm"], MS["J3"]], [S["03_L1_shoulder_column"], MS["J2"], S["02_j1_support_ring"]], (0, Y_ARM, 0), (1, Y_ARM, 0), angs)
+    # J2 cannot turn a full circle: past about 40 deg below horizontal the upper arm meets the base
+    # (and just after that the neck of the band hook), so sweep only the part that can be used.
+    sweep("J2_usable_-210_to_+40", [S["04_L2_upper_arm"], S["11_band_spool"], MS["J3"]],
+          [S["01_base"], S["03_L1_shoulder_column"], MS["J2"], S["02_j1_support_ring"]],
+          (0, Y_ARM, 0), (1, Y_ARM, 0), list(range(-210, 41, 10)))
     sweep("J3_360", [S["05_L3_elbow_bracket"], MS["J4"], S["06_L4_forearm"]], [S["04_L2_upper_arm"], MS["J3"]], (0, Y_ARM, Z3), (1, Y_ARM, Z3), angs)
     sweep("J4_360", [S["06_L4_forearm"], MS["J5"]], [S["05_L3_elbow_bracket"], MS["J4"], S["04_L2_upper_arm"], MS["J3"]], (0, Y_ARM, Z4H), (0, Y_ARM, Z4H + 1), angs)
     sweep("J5_360", [S["07_L5_wrist_offset"], MS["J6"]], [S["06_L4_forearm"], MS["J5"]], (0, Y_ARM, Z5), (1, Y_ARM, Z5), angs)
@@ -270,6 +310,20 @@ def verify_model(model: str, out_root: Path):
         rep["pass"] = False
         print(f"  [FAIL] wedge 30deg: inter={w_inter}, m5_aligned={m5_ok}")
 
+    # Cable grooves: a 8 x 5 mm cable pair must run from the J1 window to each outlet and up
+    bt, zc = cfg["BASE_T"], 15.6
+    left = gen.make_box(-61.0, 0.0, -bt, -bt + 5.0, zc - 4.0, zc + 4.0).union(
+        gen.make_box(-63.5, -58.5, -bt, 0.0, zc - 5.0, zc + 5.0))
+    diag = cq.Workplane(cq.Plane(origin=(0, -bt, 0), xDir=(1, 0, 1), normal=(0, 1, 0)))
+    r0, r1 = zc * math.sqrt(2.0), 43.0 * math.sqrt(2.0)
+    right = diag.center((r0 + r1) / 2, 0).rect(r1 - r0, 8.0).extrude(5.0).union(
+        diag.center(r1, 0).rect(5.0, 10.0).extrude(bt))
+    groove_hit = max(inter_vol(S["01_base"], left.val()), inter_vol(S["01_base"], right.val()))
+    rep["collision_checks"]["cable_grooves_blocked_mm3"] = round(groove_hit, 2)
+    if groove_hit > 0.5:
+        rep["pass"] = False
+        print(f"  [FAIL] cable groove blocked: {groove_hit:.1f} mm3")
+
     # Verify trigger spring stretch (0 -> +35 deg)
     p_handle = np.array([cfg["GRIP_M_Y"] + 6.0, cfg["Z6H"] + 11.5])
     p_trig0 = np.array([15.5, 1.0])
@@ -288,7 +342,7 @@ def verify_model(model: str, out_root: Path):
     rho_pla_eff = 1.24 * 0.65 / 1000.0
     g = 9.81
     j1_m, j2_m, tot_g = 0.0, 0.0, 0.0
-    for k in ("03_L1_shoulder_column", "04_L2_upper_arm", "05_L3_elbow_bracket", "06_L4_forearm", "07_L5_wrist_offset", "08_gripper_handle", "09_gripper_trigger"):
+    for k in ("03_L1_shoulder_column", "04_L2_upper_arm", "05_L3_elbow_bracket", "06_L4_forearm", "07_L5_wrist_offset", "08_gripper_handle", "09_gripper_trigger", "11_band_spool"):
         mass_kg = (S[k].Volume() / 1000.0) * rho_pla_eff
         com = cq.Shape.centerOfMass(S[k])
         tot_g += mass_kg * 1000.0
@@ -307,8 +361,9 @@ def verify_model(model: str, out_root: Path):
         "j2_root_nm": round(j2_m, 3),
         "sts3215_c001_stall_nm_at_7_4v": 1.91,
         "j1_ring_load_n_at_r43mm": round(j1_m / 0.043, 1),
+        "j2_moment_per_band_nm": {str(a): round(band_state(cfg, a)[1], 3) for a in (0, 30, 60, 90, 120)},
     }
-    print(f"  Static moments: moving_mass={tot_g:.1f} g | J1={j1_m:.3f} N*m (ring load {j1_m/0.043:.1f} N @ R43) | J2={j2_m:.3f} N*m (C001 stall 1.91 N*m)")
+    print(f"  Static moments: moving_mass={tot_g:.1f} g | J1={j1_m:.3f} N*m (ring load {j1_m/0.043:.1f} N @ R43) | J2={j2_m:.3f} N*m (C001 stall 1.91 N*m) | one band at horizontal: {band_state(cfg, 90)[1]:.3f} N*m")
     print(f"  >>> STS3215 {model} RESULT: {'PASS' if rep['pass'] else 'FAIL'}")
 
     col_map = {
@@ -321,6 +376,7 @@ def verify_model(model: str, out_root: Path):
         "07_L5_wrist_offset": "#2ea85d",
         "08_gripper_handle": "#3474c4",
         "09_gripper_trigger": "#e04836",
+        "11_band_spool": "#e07a22",
     }
     disp_items = [(asm_to_yup_display(asm_meshes[k]), col_map[k]) for k in asm_meshes]
     for mk, mv in motor_shapes.items():
