@@ -134,14 +134,17 @@ Pass a #16 band (60 mm folded) under the hook bar and put both ends on the spool
   stiffness of the rubber is assumed too, so take the counts as a guide: add one
   band at a time while holding the arm, and stop as soon as it no longer sinks.
   With too many, or with the arm folded back, it can swing up instead.
-- The parts were checked for no more than 8 bands (45 N).
+- Never fit more than 8 bands. The strength of the parts was checked for a pull of
+  45 N. The calculated pull of 8 bands is 45 to 47 N with the arm level and rises
+  to 51 N (49 N on the CRX-5iA) with the arm 40° below horizontal. Up to 7 bands
+  stay within 45 N in every position.
 - The bands do not hold the arm in every pose. With the arm stretched out level,
   7 bands leave about half of the load. Support the arm before you let go.
 - Take the bands off when the arm is not in use, and replace them when they crack.
 - Two pins at J3 take bands in the same way as before.
-- With the base flat on a desk, the handle reaches about 5 mm below the desk
-  surface when the arm is stretched out level at shoulder height. Put the base at
-  the edge of the desk or on a board if you need those poses.
+- With the base flat on a desk, the handle reaches about 5 mm (8 mm on the
+  CRX-5iA) below the desk surface when the arm is stretched out level at shoulder
+  height. Put the base at the edge of the desk or on a board if you need those poses.
 - The hook sweeps a radius of about 120 mm, 34 mm above the base. Keep clamps, cables and
   fingers out of its way.
 
