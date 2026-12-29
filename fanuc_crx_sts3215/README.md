@@ -61,12 +61,9 @@ All three variants have the same outer dimensions and share one bus.
 
 ## Printing
 
-PLA+ or PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 35 to 40 % infill, except:
-
-- `03_L1_shoulder_column` (6 walls, 60 % infill) and `04_L2_upper_arm` (6 walls,
-  40 %), which carry the load of the J2 rubber bands.
-- `02_j1_support_ring` (0.16 mm layers). It is 34.5 mm tall for a 0.1 mm running
-  gap, and 0.20 mm layers would round that gap away. Check that J1 turns freely.
+PLA+ or PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 35 to 40 % infill, except
+`03_L1_shoulder_column` (6 walls, 60 % infill) and `04_L2_upper_arm` (6 walls,
+40 %), which carry the load of the J2 rubber bands.
 
 - **Enable supports.** The wedge and the support ring have large overhangs in
   the supplied orientation, and most other parts have smaller ones. The 3MF
@@ -76,6 +73,10 @@ PLA+ or PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 35 to 40 % infill, except:
 - For the CRX-10iA/L and 20iA/L it is 305.5 mm long and needs a 256 x 256 mm
   bed, placed diagonally. For smaller beds, print `04a` and `04b` instead and
   join them with four M3x10 screws and nuts.
+- `02_j1_support_ring` is 34.4 mm tall, for a 0.2 mm running gap under `03_L1`.
+  Check that J1 turns freely, and sand the top of the ring if it rubs. If you
+  printed an earlier version (ring 34.5 mm tall), print the ring and `01_base`
+  again: with those two, the gap was used up.
 
 ## Assembly
 
@@ -114,6 +115,14 @@ PLA+ or PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 35 to 40 % infill, except:
    screws and nuts.
 
 <img src="renders/detail_and_30deg_views.png" width="800">
+
+### Range of J2
+
+J2 cannot turn a full circle. Below horizontal, the upper arm meets the edge of
+the base at 43° (CRX-5iA) or 44° (the other models). Stay within 40° below
+horizontal. Upwards and over to the back, J2 is clear up to 210° from horizontal.
+These limits are for the upper arm alone: with the elbow bent, the forearm or the
+handle can touch the base or the desk earlier.
 
 ### Gravity load and rubber bands at J2
 
@@ -181,6 +190,8 @@ python scripts/verify_and_render_sts3215.py
 - parts do not collide in the home pose, or when each joint alone turns
   through 360° in 30° steps (checked against neighbouring parts only). J2 is
   swept from -210° to +40° from horizontal: beyond that the arm meets the base;
+- the gap between the support ring and `03_L1` is 0.2 mm, measured from the servo
+  seat in the base;
 - the servo model includes the raised pad on the back of the STS3215 (1.8 mm),
   so a mounting face without a pocket for it is reported;
 - a cable fits through both grooves under the base.

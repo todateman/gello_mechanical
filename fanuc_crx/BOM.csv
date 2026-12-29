@@ -3,7 +3,7 @@ E-01,全4機種共通,電装・サーボ,DYNAMIXEL XL330-M288-T,J1-J6関節用(I
 E-02,全4機種共通,電装・サーボ,DYNAMIXEL XL330-M077-T,グリッパー用(ID 7)。5V定格・低ギア比。ホーン・M2ネジ・180mmケーブル付属,1,2,購入,ROBOTIS 902-0162-000,ROBOTIS e-Shop（日本公式）,https://e-shop.robotis.co.jp/product.php?id=416,https://en.robotis.com/shop_en/item.php?it_id=902-0162-000,"税込4,070円/個"
 E-03,全4機種共通,電装・通信,U2D2,USB-TTL通信変換アダプタ(代替: OpenRB-150)。2025年8月以降ロットはUSB Type-C・USBケーブル同梱,1,2,購入,ROBOTIS 902-0132-000,ROBOTIS e-Shop（日本公式）,https://e-shop.robotis.co.jp/product.php?id=190,https://en.robotis.com/shop_en/item.php?it_id=902-0132-000,"税込6,963円"
 E-04,全4機種共通,電装・電源,U2D2 Power Hub Board Set,TTL電源分配ハブ基板(OpenRB-150使用時は不要)。DCジャックφ5.5×2.5mmセンタープラス。X3P/X4P 100mm各1本同梱,1,2,購入,ROBOTIS 902-0145-001,ROBOTIS e-Shop（日本公式）,https://e-shop.robotis.co.jp/product.php?id=325,https://en.robotis.com/shop_en/item.php?it_id=902-0145-001,"税込4,180円。旧記載の902-0146-000はDYNAMIXEL Shieldの品番のため訂正"
-E-05,全4機種共通,電装・配線,Robot Cable-X3P 240mm 10pcs (JST-JST),L2(184.5-213mm)およびL4(162-193.5mm)延長用(全機種必須)。180mmでは長さ不足。10本入1袋で双腕分まで足りる,2,4,購入,ROBOTIS 903-0250-000 / ベストテクノロジー BTX102,ベストテクノロジー,https://www.besttechnology.co.jp/modules/onlineshop/index.php?fct=photo&p=217,https://www.generationrobots.com/en/404296-cable-3-pins-for-dynamixel-x-series-300-mm.html,"税込2,640円/10本。ROBOTIS日本公式では販売終了のため、ベストテクノロジーの在庫を注文前に確認。入手できない場合は代替URLの300mm互換品"
+E-05,全4機種共通,電装・配線,Robot Cable-X3P 240mm 10pcs (JST-JST),J1-J2間・L2(184.5-213mm)・L4(162-193.5mm)用(全機種必須)。180mmでは長さ不足(J1-J2間は余裕なし)。10本入1袋で双腕分まで足りる,3,6,購入,ROBOTIS 903-0250-000 / ベストテクノロジー BTX102,ベストテクノロジー,https://www.besttechnology.co.jp/modules/onlineshop/index.php?fct=photo&p=217,https://www.generationrobots.com/en/404296-cable-3-pins-for-dynamixel-x-series-300-mm.html,"税込2,640円/10本。ROBOTIS日本公式では販売終了のため、ベストテクノロジーの在庫を注文前に確認。入手できない場合は代替URLの300mm互換品"
 E-06,全4機種共通,電装・電源,DC 5V 3A 安定化ACアダプタ,DC5V 3A。φ5.5×2.1mmセンタープラス品の場合はE-08変換ケーブルを併用(PHBのDCジャックは内径2.5mm)。φ5.5×2.5mm品なら変換不要(厳守:12V接続禁止),1,2,購入,秋月電子 AD-D50P300 (販売コード108311),秋月電子通商,https://akizukidenshi.com/catalog/g/g108311/,,"税込1,100円。5.5×2.1mmプラグのため、E-08と組み合わせて使う"
 E-07,全4機種共通,電装・配線,USB-A – USB Type-C データ通信ケーブル,PC-U2D2接続用(1-2m・USB2.0データ対応品)。U2D2に同梱されるため予備用。旧ロット(Micro-B)のU2D2ならMicro-Bケーブル,1,2,U2D2同梱(予備は任意),U2D2付属品 / 予備例: エレコム MPA-ACECAN10BK,（U2D2に同梱）,https://www.elecom.co.jp/products/MPA-ACECAN10BK.html,,通常は購入不要。URLはメーカーページ
 E-08,全4機種共通,電装・電源,DCプラグ変換ケーブル φ5.5×2.1mm(メス)→φ5.5×2.5mm(オス),E-06(5.5×2.1mm)をU2D2 PHBのDCジャック(内径2.5mm)に接続するため。極性センタープラスのまま変換されること,1,2,購入(E-06が2.1mm品の場合),モノタロウ 07811593,モノタロウ,https://www.monotaro.com/g/07811593/,,5.5×2.5mmへの変換品を選択。E-06を内径2.5mm品にする場合は不要
@@ -16,13 +16,16 @@ H-06,全4機種共通,締結部品,M5 六角ナット,10_wedge_30deg傾斜面裏
 H-07,全4機種共通,締結部品,M5 平ワッシャ,01_base上面M5座面保護用(傾斜使用時),4,8,購入(任意),JIS M5平ワッシャ,モノタロウ,https://www.monotaro.com/s/q-%E5%B9%B3%E3%83%AF%E3%83%83%E3%82%B7%E3%83%A3%E3%83%BC%20M5%20%E3%82%B9%E3%83%86%E3%83%B3%E3%83%AC%E3%82%B9/,,リンクは検索結果ページ。少量パック（大阪魂「平ワッシャー ステンレス 袋入り」など）のM5を選択
 H-08,全4機種共通,固定具,Cクランプ/Fクランプ または 卓上M5ボルト,ベースまたはウェッジの机固定用(開口50mm以上),2,4,購入,市販品,ミスミ,https://jp.misumi-ec.com/vona2/detail/223013874279/,,Cクランプ（鋼板製）の最大口開き50mmを選択。机の天板厚＋ベース厚（ウェッジ使用時はその厚み）が口開きに収まるか確認
 H-09,全4機種共通,ばね・ゴム,トリガー戻し用 小型引張ばね または 輪ゴム,自由長15-18mm・弱め(開19.7mm->握26.0mm),1,2,購入,市販品,ミスミ,https://jp.misumi-ec.com/vona2/detail/110311022039/,,エコノミーシリーズ 引張りばね（極軽荷重）。自由長15〜18mmの型番から選定。輪ゴム（H-10と共用）でも代用できる
-H-10,全4機種共通,ばね・ゴム,重力補償用 輪ゴム または シリコンバンド,J2(L1-L2)・J3(L2-L3)ピン掛け用(折径40-60mm),4,8,購入,市販品,ミスミ,https://jp.misumi-ec.com/vona2/detail/223000860270/,,共和 オーバンド #16（折径60mm・680本入）。張力が合わなければ番手を変更
+H-10,全4機種共通,ばね・ゴム,重力補償用 輪ゴム または シリコンバンド,J2(スプール-L1フック 最大4本)・J3ピン掛け用(#16 折径60mm 幅1.1mm),6,12,購入,市販品,ミスミ,https://jp.misumi-ec.com/vona2/detail/223000860270/,,共和 オーバンド #16（折径60mm・680本入）。張力が合わなければ番手を変更
 H-11,全4機種共通,配線材,ナイロン結束バンド 2.5x100mm,U2D2固定およびL2/L4ケーブル固定用,10,20,購入,市販品,ミスミ,https://jp.misumi-ec.com/vona2/detail/222005919640/,,TRUSCO TRCVR-100OD（2.5×100mm・100本入）
-C-01,全4機種共通,3Dプリント(共通),01_base,160.0x100.0x8.0mm / 123.8cm3 / 約100g,1,2,3Dプリント,stl_models/common/01_base.stl,,,,3Dプリント品（購入不要）
-C-02,全4機種共通,3Dプリント(共通),02_j1_support_ring,83.0x83.0x25.9mm / 19.2cm3 / 約16g,1,2,3Dプリント,stl_models/common/02_j1_support_ring.stl,,,,3Dプリント品（購入不要）
+H-13,全4機種共通,締結部品,M4x25 六角穴付ボタンボルト,11_band_spoolを04_L2の尾レバーに固定(頭は内面の座ぐりに沈む),1,2,購入,ISO 7380 M4x25,市販品,,,キャップボルトは頭が高くJ2サーボに当たるため不可
+H-14,全4機種共通,締結部品,M4 六角ナット,11_band_spool外側の締結用,1,2,購入,JIS/ISO M4ナット,市販品,,,
+C-01,全4機種共通,3Dプリント(共通),01_base,160.0x100.0x8.0mm / 119.7cm3 / 約97g,1,2,3Dプリント,stl_models/common/01_base.stl,,,,3Dプリント品（購入不要）
+C-02,全4機種共通,3Dプリント(共通),02_j1_support_ring,83.0x83.0x25.8mm / 19.2cm3 / 約16g,1,2,3Dプリント,stl_models/common/02_j1_support_ring.stl,,,,3Dプリント品（購入不要）
 C-03,全4機種共通,3Dプリント(共通),08_gripper_handle,42.0x104.5x43.5mm / 41.7cm3 / 約34g,1,2,3Dプリント,stl_models/common/08_gripper_handle.stl,,,,3Dプリント品（購入不要）
 C-04,全4機種共通,3Dプリント(共通),09_gripper_trigger,29.5x60.0x15.0mm / 6.1cm3 / 約5g,1,2,3Dプリント,stl_models/common/09_gripper_trigger.stl,,,,3Dプリント品（購入不要）
 C-05,全4機種共通,3Dプリント(共通),10_wedge_30deg,160.0x126.6x62.0mm / 272.2cm3 / 約219g (任意),1,2,3Dプリント(任意),stl_models/common/10_wedge_30deg.stl,,,,3Dプリント品（購入不要）
-L5-01,CRX-5iA (α=0.45),3Dプリント(機種別),03_L1..07_L5 (5点),L2=213.5mm / 計169.3cm3 / 約136g (220mmベッドそのままOK),1式,2式,3Dプリント,stl_models/crx5ia/,,,,3Dプリント品（購入不要）
-L10-01,CRX-10iA (α=0.35),3Dプリント(機種別),03_L1..07_L5 (5点),L2=218.0mm / 計166.5cm3 / 約134g (220mmベッドそのままOK),1式,2式,3Dプリント,stl_models/crx10ia/,,,,3Dプリント品（購入不要）
-L10L-01,CRX-10iA/L & CRX-20iA/L (α=0.30),3Dプリント(機種別),03_L1..07_L5 (5点),L2=242.0mm / 計162.3cm3 / 約131g (220mmベッドはL2を45度斜め配置),1式,2式,3Dプリント,stl_models/crx10ia_l_and_20ia_l/,,,,3Dプリント品（購入不要）
+C-06,全4機種共通,3Dプリント(共通),11_band_spool,12.0x12.0x15.5mm / 0.9cm3 / 約1g,1,2,3Dプリント,stl_models/common/11_band_spool.stl,,,,3Dプリント品(J2重力補償の輪ゴム掛け)
+L5-01,CRX-5iA (α=0.45),3Dプリント(機種別),03_L1..07_L5 (5点),L2=245.0mm / 計209.8cm3 / 約169g (L2は45度斜め配置),1式,2式,3Dプリント,stl_models/crx5ia/,,,,3Dプリント品（購入不要）
+L10-01,CRX-10iA (α=0.35),3Dプリント(機種別),03_L1..07_L5 (5点),L2=249.5mm / 計207.9cm3 / 約168g (L2は45度斜め配置),1式,2式,3Dプリント,stl_models/crx10ia/,,,,3Dプリント品（購入不要）
+L10L-01,CRX-10iA/L & CRX-20iA/L (α=0.30),3Dプリント(機種別),03_L1..07_L5 (5点),L2=264.0mm / 計197.1cm3 / 約159g (L2は45度斜め配置),1式,2式,3Dプリント,stl_models/crx10ia_l_and_20ia_l/,,,,3Dプリント品（購入不要）

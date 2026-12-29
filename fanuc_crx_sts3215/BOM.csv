@@ -19,8 +19,8 @@ H-10,全4機種共通,ばね・ゴム,重力補償用 輪ゴム または シリ
 H-11,全4機種共通,配線材,ナイロン結束バンド 2.5x100mm,ドライバ基板固定およびL2/L4ケーブル固定用,10,20,購入,市販品,ミスミ,https://jp.misumi-ec.com/vona2/detail/222005919640/,,TRUSCO TRCVR-100OD(2.5x100mm・100本入)
 H-12,全4機種共通,締結部品,M4x25 六角穴付ボタンボルト,11_band_spoolを04_L2の尾レバーに固定(頭は内面の座ぐりに沈む),1,2,購入,ISO 7380 M4x25,市販品,,,"キャップボルトは頭が高くJ2サーボに当たるため不可"
 H-13,全4機種共通,締結部品,M4 六角ナット,11_band_spool外側の締結用,1,2,購入,JIS/ISO M4ナット,市販品,,,
-C-01,全4機種共通,3Dプリント(共通),01_base,190.0x130.0x9.0mm / 208.4cm3 / 約168g (サポート有効で造形),1,2,3Dプリント,stl_models/common/01_base.stl,,,,3Dプリント品
-C-02,全4機種共通,3Dプリント(共通),02_j1_support_ring,112.0x112.0x34.5mm / 35.0cm3 / 約28g (サポート有効で造形),1,2,3Dプリント,stl_models/common/02_j1_support_ring.stl,,,,3Dプリント品
+C-01,全4機種共通,3Dプリント(共通),01_base,190.0x130.0x9.0mm / 208.5cm3 / 約168g (サポート有効で造形),1,2,3Dプリント,stl_models/common/01_base.stl,,,,3Dプリント品
+C-02,全4機種共通,3Dプリント(共通),02_j1_support_ring,112.0x112.0x34.4mm / 35.0cm3 / 約28g (サポート有効で造形),1,2,3Dプリント,stl_models/common/02_j1_support_ring.stl,,,,3Dプリント品
 C-03,全4機種共通,3Dプリント(共通),05_L3_elbow_bracket,73.2x38.4x47.5mm / 28.2cm3 / 約23g (サポート有効で造形),1,2,3Dプリント,stl_models/common/05_L3_elbow_bracket.stl,,,,3Dプリント品
 C-04,全4機種共通,3Dプリント(共通),08_gripper_handle,46.0x116.5x54.1mm / 61.9cm3 / 約50g (サポート有効で造形),1,2,3Dプリント,stl_models/common/08_gripper_handle.stl,,,,3Dプリント品
 C-05,全4機種共通,3Dプリント(共通),09_gripper_trigger,33.5x69.5x16.5mm / 8.8cm3 / 約7g (サポート有効で造形),1,2,3Dプリント,stl_models/common/09_gripper_trigger.stl,,,,3Dプリント品

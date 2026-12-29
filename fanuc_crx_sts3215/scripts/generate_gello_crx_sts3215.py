@@ -170,8 +170,8 @@ def build_params(alpha: Optional[float] = None, model: str = "crx10ia"):
 
     # J1 mounting & large-radius thrust support ring
     J1_HORN_Y = DFH                        # 34.60 mm above base top Y=0
-    RING_CLEARANCE = 0.10                  # running clearance under L1 sole
-    RING_TOP_Y = J1_HORN_Y - RING_CLEARANCE # 34.50 mm
+    RING_CLEARANCE = 0.20                  # running clearance under L1 sole
+    RING_TOP_Y = J1_HORN_Y - RING_CLEARANCE # 34.40 mm = 172 layers of 0.20 mm
     RING_BORE_R = 40.0                     # clears STS3215 max corner radius sqrt(12.4^2 + 35.2^2) = 37.32 mm
     RING_OUT_R = 46.0                      # thrust annulus R40..46 (mean radius 43.0 mm!)
     RING_BOLT_R = 50.5                     # 4x M3x10 bolt circle
@@ -348,8 +348,8 @@ def make_band_pin_y(x, y_base, z, height=12.0, flat_x=None):
     return pin
 
 
-def make_sts3215_cutout(cfg, origin, z_dir, y_dir, mode="both", horn_shoulder=None):
-    """Boolean subtraction volume for a FEETECH STS3215 servo.
+def make_sts3215_cutout(cfg, origin, z_dir, y_dir, mode="both", horn_shoulder=None, seat_recess=0.1):
+    """Boolean subtraction volume for a FEETECH STS3215 servo. The servo seat is cut seat_recess deep.
     mode:
       'horn' : 4x M3x6 horn screws (45-deg PCD 14 mm) + central M3 screw head relief
       'body' : body clearance envelope + 4x M2x6 back screws + 5264-3P cable window + back idler boss relief
@@ -369,9 +369,9 @@ def make_sts3215_cutout(cfg, origin, z_dir, y_dir, mode="both", horn_shoulder=No
 
     if mode in ("body", "both"):
         # Case body clearance envelope
-        pl_body = f.plane(lz_offset=-(DFH + DHORN) / 2.0)
+        pl_body = f.plane(lz_offset=-(DFH + DHORN + seat_recess - 0.1) / 2.0)
         body_box = cq.Workplane(pl_body).center(0, (DTOP - DBOT) / 2.0).box(
-            DW + 0.5, DL + 0.5, DFH - DHORN + 0.2
+            DW + 0.5, DL + 0.5, DFH - DHORN + 0.1 + seat_recess
         )
         solids.append(body_box)
         solids.append(make_cyl(f.p(0, 0, -DFH + 1.0), f.p(0, 0, 0.0), HORN_R))
@@ -457,7 +457,8 @@ def build_base(cfg):
         .fillet(10.0)
     )
 
-    cuts = [make_sts3215_cutout(cfg, *cfg["motors"]["J1"], mode="body")]
+    # No seat recess here: it would lower the J1 horn and use up the ring clearance
+    cuts = [make_sts3215_cutout(cfg, *cfg["motors"]["J1"], mode="body", seat_recess=0.0)]
 
     # 4x M3 through holes + bottom hex nut pockets (Y = -9.0 .. -6.0) for support ring
     for rx, rz in ((R_BOLT, 0.0), (-R_BOLT, 0.0), (0.0, R_BOLT), (0.0, -R_BOLT)):
@@ -496,7 +497,7 @@ def build_base(cfg):
 
 def build_ring(cfg):
     """02_j1_support_ring (common across all 4 CRX models): large-radius thrust support ring
-    (R40..46 mm annulus at Y=34.50 mm, 0.1 mm below STS3215 J1 horn face Y=34.60 mm)."""
+    (R40..46 mm annulus at Y=34.40 mm, 0.2 mm below STS3215 J1 horn face Y=34.60 mm)."""
     R_IN, R_OUT, R_PAD = cfg["RING_BORE_R"], cfg["RING_OUT_R"], cfg["RING_PAD_R"]
     R_BOLT, TOP_Y = cfg["RING_BOLT_R"], cfg["RING_TOP_Y"]
     PAD_H, LAND_H, LEG_HW = cfg["RING_PAD_H"], cfg["RING_LAND_H"], cfg["RING_LEG_HW"]

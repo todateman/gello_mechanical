@@ -8,7 +8,7 @@ Supported FANUC CRX models (exact dimensions from official FANUC-CORPORATION/fan
   - crx20ia_l (CRX-20iA/L / CRX/20-14A) : l_base=245, l_2=710, l_4=540, l_5=150, l_6=160 mm (default alpha=0.30; identical links to crx10ia_l)
 
 Common parts shared identically across ALL 4 models:
-  01_base, 02_j1_support_ring, 08_gripper_handle, 09_gripper_trigger, 10_wedge_30deg
+  01_base, 02_j1_support_ring, 08_gripper_handle, 09_gripper_trigger, 10_wedge_30deg, 11_band_spool
 
 Model-specific links:
   03_L1_shoulder_column, 04_L2_upper_arm, 05_L3_elbow_bracket, 06_L4_forearm, 07_L5_wrist_offset
@@ -92,6 +92,7 @@ COMMON_PART_NAMES = (
     "08_gripper_handle",
     "09_gripper_trigger",
     "10_wedge_30deg",
+    "11_band_spool",
 )
 
 
@@ -138,8 +139,8 @@ def build_params(alpha: Optional[float] = None, model: str = "crx10ia"):
 
     # J1 mounting & support ring (FIXED: DFH = 26.0 mm above base top Y=0)
     J1_HORN_Y = DFH              # 26.0 mm
-    RING_CLEARANCE = 0.1         # running clearance between ring land and L1 skirt
-    RING_TOP_Y = J1_HORN_Y - RING_CLEARANCE  # 25.9 mm
+    RING_CLEARANCE = 0.2         # running clearance between ring land and L1 skirt
+    RING_TOP_Y = J1_HORN_Y - RING_CLEARANCE  # 25.8 mm = 129 layers of 0.20 mm
     RING_BORE_R = 28.0           # clears XL330 corner radius (26.46 mm)
     RING_OUT_R = 33.0            # thrust annulus R28..33 (mean R30.5 mm)
     RING_PAD_R = 41.5            # bolt pads around R36 M3 bolt circle
@@ -155,6 +156,29 @@ def build_params(alpha: Optional[float] = None, model: str = "crx10ia"):
     BASE_T = 8.0     # Y = -8.0 .. 0.0
     BASE_M5_X = 70.0 # 140 mm pitch
     BASE_M5_Z = 40.0 # 80 mm pitch
+
+    # Cable grooves under the base, so that it can also stand flat on a desk
+    GROOVE_D = 5.0      # depth from the underside (3.0 mm of plate stays above it)
+    GROOVE_W = 8.0      # fits one X3P cable
+    GROOVE_XZ = 9.5     # |X| and Z of the grooves where they leave the J1 connector slots
+    OUTLET_W, OUTLET_L = 12.0, 9.0  # passes an X3P plug (JST EHR-03)
+    OUTLET_X = -52.0    # J2 cable outlet, beside the ring
+    OUTLET_DIAG = 30.0  # driver cable outlet at X = Z = 30, between two ring legs
+
+    # J2 gravity compensation: rubber bands from a tail on L2 (opposite the arm) down to a
+    # hook on L1. The bands shorten as the arm rises, so their moment follows the arm's weight.
+    TAIL_R = 8.0        # tail tip radius
+    # J2 axis to tail pin: as long as the tail can be without touching the L1 sole, up to 38 mm,
+    # because a longer lever needs less pull and so loads the J2 servo shaft less
+    TAIL_C = min(38.0, D1 - DFH - T - TAIL_R - 3.0)
+    SPOOL_SEAT = 1.0    # spool base sits this deep in the tail
+    HOOK_Z = 28.0       # hook is this far forward of the J2 axis, which also offsets the forearm
+    HOOK_W = 10.0       # hook bar width
+    HOOK_H = 14.0       # hook bar height (the rail is 5 mm higher)
+    HOOK_X0 = 61.0      # free end of the hook bar (2 mm outside L2)
+    HOOK_X1 = 80.0      # hook bar meets its rail (1.6 mm past the tip of the M4x25 spool screw)
+    HOOK_X2 = 94.0      # outer edge of the rail
+    NECK_HW = 14.0      # half-width of the neck where L2 passes over it
 
     # Derived joint frames in assembly coordinates
     Y_ARM = D1
@@ -299,8 +323,8 @@ def make_band_pin_y(x, y_base, z, height=11.0, flat_x=None):
     return pin
 
 
-def make_dxl_cutout(cfg, origin, z_dir, y_dir, mode="both"):
-    """Boolean subtraction volume for a DYNAMIXEL XL330."""
+def make_dxl_cutout(cfg, origin, z_dir, y_dir, mode="both", seat_recess=0.1):
+    """Boolean subtraction volume for a DYNAMIXEL XL330. The servo seat is cut seat_recess deep."""
     f = LocalFrame(origin, z_dir, y_dir)
     DW, DL, DFH, DHORN = cfg["DW"], cfg["DL"], cfg["DFH"], cfg["DHORN"]
     DTOP, DBOT = cfg["DTOP"], cfg["DBOT"]
@@ -310,9 +334,9 @@ def make_dxl_cutout(cfg, origin, z_dir, y_dir, mode="both"):
     solids = []
 
     if mode in ("body", "both"):
-        pl_body = f.plane(lz_offset=-(DFH + DHORN) / 2.0)
+        pl_body = f.plane(lz_offset=-(DFH + DHORN + seat_recess - 0.1) / 2.0)
         body_box = cq.Workplane(pl_body).center(0, (DTOP - DBOT) / 2.0).box(
-            DW + 0.4, DL + 0.4, DFH - DHORN + 0.2
+            DW + 0.4, DL + 0.4, DFH - DHORN + 0.1 + seat_recess
         )
         solids.append(body_box)
         solids.append(make_cyl(f.p(0, 0, -DFH + 1.0), f.p(0, 0, 0.0), HORN_R))
@@ -350,6 +374,14 @@ def make_dxl_visual(cfg, origin, z_dir, y_dir):
     return body.union(horn)
 
 
+def tail_hull_points(cfg):
+    """(Z, Y - Y_ARM) corners of the tangent hull between the L2 end disc and the tail tip."""
+    R, c, r = cfg["R"], cfg["TAIL_C"], cfg["TAIL_R"]
+    nz = (R - r) / c
+    ny = math.sqrt(1.0 - nz * nz)
+    return [(-R * nz, R * ny), (-c - r * nz, r * ny), (-c - r * nz, -r * ny), (-R * nz, -R * ny)]
+
+
 # ---------------------------------------------------------------------------
 # Individual Printable Part Builders (in Assembly Coordinates)
 # ---------------------------------------------------------------------------
@@ -368,7 +400,8 @@ def build_base(cfg):
         .fillet(10.0)
     )
 
-    cuts = [make_dxl_cutout(cfg, *cfg["motors"]["J1"], mode="body")]
+    # No seat recess here: it would lower the J1 horn and use up the ring clearance
+    cuts = [make_dxl_cutout(cfg, *cfg["motors"]["J1"], mode="body", seat_recess=0.0)]
     for rx, rz in ((R_BOLT, 0.0), (-R_BOLT, 0.0), (0.0, R_BOLT), (0.0, -R_BOLT)):
         cuts.append(make_cyl((rx, -BT - 1.0, rz), (rx, 1.0, rz), 3.4 / 2))
         cuts.append(make_hex_prism((rx, -BT - 0.2, rz), (rx, -BT + 3.0, rz), 5.7))
@@ -380,6 +413,18 @@ def build_base(cfg):
     for tx in (52.0, 62.0):
         for tz in (-20.0, 20.0):
             cuts.append(make_box(tx - 1.5, tx + 1.5, -BT - 1.0, 1.0, tz - 4.0, tz + 4.0))
+
+    # Underside cable grooves, one from each J1 connector slot. The -X one leads the J2 cable up
+    # beside the ring; the diagonal one leads the driver cable up between two ring legs.
+    y0, y1 = -BT - 1.0, -BT + cfg["GROOVE_D"]
+    gw, ow, ol, zc = cfg["GROOVE_W"], cfg["OUTLET_W"], cfg["OUTLET_L"], cfg["GROOVE_XZ"]
+    ox = cfg["OUTLET_X"]
+    cuts.append(make_box(ox, -5.0, y0, y1, zc - gw / 2, zc + gw / 2))
+    cuts.append(make_box(ox - ol / 2, ox + ol / 2, y0, 1.0, zc - ow / 2, zc + ow / 2))
+    diag = cq.Workplane(cq.Plane(origin=(0, y0, 0), xDir=(1, 0, 1), normal=(0, 1, 0)))
+    r0, r1 = (zc - 1.5) * math.sqrt(2.0), cfg["OUTLET_DIAG"] * math.sqrt(2.0)
+    cuts.append(diag.center((r0 + r1) / 2, 0).rect(r1 - r0, gw).extrude(y1 - y0))
+    cuts.append(diag.center(r1, 0).rect(ol, ow).extrude(BT + 2.0))
 
     cuts.append(make_box(-2.0, 2.0, -1.2, 1.0, D / 2 - 6.0, D / 2 + 1.0))
 
@@ -418,9 +463,10 @@ def build_ring(cfg):
 
 
 def build_l1(cfg):
-    """03_L1_shoulder_column: J1 horn -> J2 motor carrier."""
+    """03_L1_shoulder_column: J1 horn -> J2 motor carrier. The sole reaches out under L2 to a hook
+    for the J2 gravity-compensation bands."""
     T, R = cfg["T"], cfg["R"]
-    J1Y, Y_ARM, YHI = cfg["J1_HORN_Y"], cfg["Y_ARM"], cfg["YHI"]
+    J1Y, Y_ARM = cfg["J1_HORN_Y"], cfg["Y_ARM"]
     X1, SKIRT_R = cfg["X1"], cfg["SKIRT_R"]
 
     sole = make_cyl((0.0, J1Y, 0.0), (0.0, J1Y + T, 0.0), SKIRT_R)
@@ -429,8 +475,8 @@ def build_l1(cfg):
     col_top = make_cyl((X1 - T, Y_ARM, 0.0), (X1, Y_ARM, 0.0), R)
 
     # Twin side gussets at |Z|=11.0..14.5 clear J1 horn screws (|Z|<=8.2) & J2 body screws (|Z|<=10.2)
-    gusset_top_y = min(Y_ARM - 10.0, J1Y + T + 34.0)
-    pts_2d = [(-10.0, J1Y + T - 0.5), (X1 - T + 0.5, J1Y + T - 0.5), (X1 - T + 0.5, gusset_top_y)]
+    # They run up to the J2 axis: the bands pull outside L2 and so bend the column sideways.
+    pts_2d = [(-10.0, J1Y + T - 0.5), (X1 - T + 0.5, J1Y + T - 0.5), (X1 - T + 0.5, Y_ARM), (X1 - T - 6.0, Y_ARM)]
     gusset_pos = (
         cq.Workplane(cq.Plane(origin=(0, 0, 11.0), xDir=(1, 0, 0), normal=(0, 0, 1)))
         .polyline(pts_2d).close().extrude(R - 11.0)
@@ -440,15 +486,37 @@ def build_l1(cfg):
         .polyline(pts_2d).close().extrude(R - 11.0)
     )
 
-    j2_pin = make_band_pin_y(X1 - T / 2.0, YHI - 0.5, 0.0, height=11.0)
-    body = sole.union(sole_ext).union(col_rect).union(col_top).union(gusset_pos).union(gusset_neg).union(j2_pin)
+    # Band hook: neck under L2, rail outside it, and a hook bar whose free end faces L2.
+    # Bands slip on from the free end and pass under the bar; its wider tip keeps them on.
+    hz, hw, nw = cfg["HOOK_Z"], cfg["HOOK_W"] / 2.0, cfg["NECK_HW"]
+    hx0, hx1, hx2 = cfg["HOOK_X0"], cfg["HOOK_X1"], cfg["HOOK_X2"]
+    y0, y1 = J1Y, J1Y + T
+    neck = make_box(X1 - T, hx2 - 4.0, y0, y1, -nw, nw)
+    # Rib from the column down to the neck, clear of the J2 servo above and the L2 tail beyond it
+    rib = (
+        cq.Workplane(cq.Plane(origin=(0, 0, -R), xDir=(1, 0, 0), normal=(0, 0, 1)))
+        .polyline([(X1 - 1.0, y0), (cfg["X2H"] - 2.0, y0), (cfg["X2H"] - 2.0, y1), (X1 - 1.0, Y_ARM - cfg["DBOT"] - 5.0)])
+        .close().extrude(2 * R)
+    )
+    arm_out = make_box(hx1, hx2, y0, y1, -nw, nw).edges("|Y and >X and <Z").fillet(4.0)
+    rail = make_box(hx1, hx2, y0, y0 + cfg["HOOK_H"] + 5.0, -nw + 8.0, hz + hw + 6.0).edges("|Y and >X and >Z").fillet(4.0)
+    bar = make_box(hx0, hx1 + 1.0, y0, y0 + cfg["HOOK_H"], hz - hw, hz + hw).edges("|X").chamfer(1.5)
+    tip = make_box(hx0, hx0 + 2.0, y0, y0 + cfg["HOOK_H"], hz - hw - 2.0, hz + hw + 2.0)
+    frame = neck.union(arm_out).union(rail).edges(cq.selectors.NearestToPointSelector((hx1, y0 + 3.0, nw))).fillet(5.0)
+    root = make_triangle_prism_y(y0, y0 + cfg["HOOK_H"], [
+        (hx1 + 0.5, hz - hw - 7.5), (hx1 + 0.5, hz + hw + 5.5), (hx1, hz + hw + 5.0),
+        (hx1 - 5.0, hz + hw), (hx1 - 7.0, hz - hw), (hx1, hz - hw - 7.0)])
+    hook = rib.union(frame).union(root).union(bar).union(tip)
+
+    body = sole.union(sole_ext).union(col_rect).union(col_top).union(gusset_pos).union(gusset_neg).union(hook)
     body = body.cut(make_dxl_cutout(cfg, *cfg["motors"]["J1"], mode="horn"))
     body = body.cut(make_dxl_cutout(cfg, *cfg["motors"]["J2"], mode="body"))
     return body
 
 
 def build_l2(cfg):
-    """04_L2_upper_arm: J2 horn -> J3 motor carrier (axis-to-axis length A2)."""
+    """04_L2_upper_arm: J2 horn -> J3 motor carrier (axis-to-axis length A2), with a tail behind
+    the J2 axis that carries the gravity-compensation band spool on its outer face."""
     T, R = cfg["T"], cfg["R"]
     X2H, Y_ARM, YLO, YHI, Z3 = cfg["X2H"], cfg["Y_ARM"], cfg["YLO"], cfg["YHI"], cfg["Z3"]
 
@@ -459,9 +527,17 @@ def build_l2(cfg):
     )
 
     pin_offset = min(42.0, Z3 * 0.24)
-    pin_j2 = make_band_pin_y(X2H + T / 2.0, YHI - 0.5, pin_offset, height=11.0, flat_x=X2H)
     pin_j3 = make_band_pin_y(X2H + T / 2.0, YHI - 0.5, Z3 - pin_offset, height=11.0, flat_x=X2H)
-    plate = plate.union(pin_j2).union(pin_j3)
+    # Tail for the gravity-compensation bands. An M4x25 button-head screw (head recessed in the
+    # inner face) holds 11_band_spool in a shallow seat on the outer face.
+    c, r = cfg["TAIL_C"], cfg["TAIL_R"]
+    tail = make_prism_x(X2H, X2H + T, [(z, Y_ARM + y) for z, y in tail_hull_points(cfg)]).union(
+        make_cyl((X2H, Y_ARM, -c), (X2H + T, Y_ARM, -c), r)
+    )
+    plate = plate.union(tail).union(pin_j3)
+    plate = plate.cut(make_cyl((X2H - 1.0, Y_ARM, -c), (X2H + T + 1.0, Y_ARM, -c), 4.4 / 2))
+    plate = plate.cut(make_cyl((X2H - 1.0, Y_ARM, -c), (X2H + 2.4, Y_ARM, -c), 8.2 / 2))
+    plate = plate.cut(make_cyl((X2H + T - cfg["SPOOL_SEAT"], Y_ARM, -c), (X2H + T + 1.0, Y_ARM, -c), 12.3 / 2))
 
     for zc in (Z3 * 0.35, Z3 * 0.65):
         for dy in (-6.5, 6.5):
@@ -470,6 +546,25 @@ def build_l2(cfg):
     plate = plate.cut(make_dxl_cutout(cfg, *cfg["motors"]["J2"], mode="horn"))
     plate = plate.cut(make_dxl_cutout(cfg, *cfg["motors"]["J3"], mode="body"))
     return plate
+
+
+def build_band_spool(cfg):
+    """11_band_spool (common across all CRX models): holds the J2 gravity-compensation bands.
+    Separate from L2 so that the M4 screw through it carries the lasting band load, not the bond
+    between printed layers."""
+    x0, y, z = cfg["X2H"] + cfg["T"] - cfg["SPOOL_SEAT"], cfg["Y_ARM"], -cfg["TAIL_C"]
+
+    def cone(x, r0, r1, h):
+        return cq.Workplane("XY").add(cq.Solid.makeCone(r0, r1, h, cq.Vector(x, y, z), cq.Vector(1, 0, 0)))
+
+    body = (
+        make_cyl((x0, y, z), (x0 + 15.5, y, z), 4.5)
+        .union(make_cyl((x0, y, z), (x0 + 1.0, y, z), 6.0))
+        .union(cone(x0 + 1.0, 6.0, 4.5, 1.5))
+        .union(cone(x0 + 13.0, 4.5, 6.0, 1.5))
+        .union(make_cyl((x0 + 14.5, y, z), (x0 + 15.5, y, z), 6.0))
+    )
+    return body.cut(make_cyl((x0 - 1.0, y, z), (x0 + 17.0, y, z), 4.4 / 2))
 
 
 def build_l3(cfg):
@@ -746,6 +841,7 @@ PART_BUILDERS = [
     ("07_L5_wrist_offset", build_l5, (90, 0, 0)),
     ("08_gripper_handle", build_gripper_handle, (0, -90, 0)),
     ("09_gripper_trigger", build_gripper_trigger, (0, -90, 0)),
+    ("11_band_spool", build_band_spool, (0, -90, 0)),
 ]
 
 PART_COLORS = {
@@ -758,6 +854,7 @@ PART_COLORS = {
     "07_L5_wrist_offset": cq.Color(0.18, 0.65, 0.35, 1.0),
     "08_gripper_handle": cq.Color(0.20, 0.45, 0.78, 1.0),
     "09_gripper_trigger": cq.Color(0.90, 0.30, 0.20, 1.0),
+    "11_band_spool": cq.Color(0.88, 0.45, 0.10, 1.0),
 }
 
 

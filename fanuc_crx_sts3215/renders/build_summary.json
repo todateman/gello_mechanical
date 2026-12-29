@@ -24,7 +24,7 @@
             130.01,
             9.01
           ],
-          "volume_cm3": 208.39,
+          "volume_cm3": 208.46,
           "est_mass_pla_40pct_g": 168.0
         },
         "02_j1_support_ring": {
@@ -32,9 +32,9 @@
           "print_bbox_mm": [
             112.0,
             112.0,
-            34.54
+            34.44
           ],
-          "volume_cm3": 35.02,
+          "volume_cm3": 34.96,
           "est_mass_pla_40pct_g": 28.2
         },
         "03_L1_shoulder_column": {
@@ -152,7 +152,7 @@
             130.01,
             9.01
           ],
-          "volume_cm3": 208.39,
+          "volume_cm3": 208.46,
           "est_mass_pla_40pct_g": 168.0
         },
         "02_j1_support_ring": {
@@ -160,9 +160,9 @@
           "print_bbox_mm": [
             112.0,
             112.0,
-            34.54
+            34.44
           ],
-          "volume_cm3": 35.02,
+          "volume_cm3": 34.96,
           "est_mass_pla_40pct_g": 28.2
         },
         "03_L1_shoulder_column": {
@@ -280,7 +280,7 @@
             130.01,
             9.01
           ],
-          "volume_cm3": 208.39,
+          "volume_cm3": 208.46,
           "est_mass_pla_40pct_g": 168.0
         },
         "02_j1_support_ring": {
@@ -288,9 +288,9 @@
           "print_bbox_mm": [
             112.0,
             112.0,
-            34.54
+            34.44
           ],
-          "volume_cm3": 35.02,
+          "volume_cm3": 34.96,
           "est_mass_pla_40pct_g": 28.2
         },
         "03_L1_shoulder_column": {
@@ -430,7 +430,7 @@
             130.01,
             9.01
           ],
-          "volume_cm3": 208.39,
+          "volume_cm3": 208.46,
           "est_mass_pla_40pct_g": 168.0
         },
         "02_j1_support_ring": {
@@ -438,9 +438,9 @@
           "print_bbox_mm": [
             112.0,
             112.0,
-            34.54
+            34.44
           ],
-          "volume_cm3": 35.02,
+          "volume_cm3": 34.96,
           "est_mass_pla_40pct_g": 28.2
         },
         "03_L1_shoulder_column": {

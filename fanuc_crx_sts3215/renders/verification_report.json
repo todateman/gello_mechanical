@@ -15,7 +15,7 @@
             130.0,
             9.0
           ],
-          "volume_cm3": 208.39,
+          "volume_cm3": 208.46,
           "pass": true
         },
         "02_j1_support_ring.stl": {
@@ -24,9 +24,9 @@
           "extents_mm": [
             111.97,
             111.97,
-            34.5
+            34.4
           ],
-          "volume_cm3": 35.02,
+          "volume_cm3": 34.95,
           "pass": true
         },
         "03_L1_shoulder_column.stl": {
@@ -179,8 +179,8 @@
           "pass": true
         },
         "J1_ring_clearance": {
-          "meas": 0.1,
-          "target": 0.1,
+          "meas": 0.2,
+          "target": 0.2,
           "err": 0.0,
           "pass": true
         }
@@ -256,7 +256,8 @@
           "120": 0.05
         }
       },
-      "pass": true
+      "pass": true,
+      "j2_first_contact_deg_below_horizontal": 43
     },
     "crx10ia": {
       "model": "crx10ia",
@@ -272,7 +273,7 @@
             130.0,
             9.0
           ],
-          "volume_cm3": 208.39,
+          "volume_cm3": 208.46,
           "pass": true
         },
         "02_j1_support_ring.stl": {
@@ -281,9 +282,9 @@
           "extents_mm": [
             111.97,
             111.97,
-            34.5
+            34.4
           ],
-          "volume_cm3": 35.02,
+          "volume_cm3": 34.95,
           "pass": true
         },
         "03_L1_shoulder_column.stl": {
@@ -436,8 +437,8 @@
           "pass": true
         },
         "J1_ring_clearance": {
-          "meas": 0.1,
-          "target": 0.1,
+          "meas": 0.2,
+          "target": 0.2,
           "err": 0.0,
           "pass": true
         }
@@ -513,7 +514,8 @@
           "120": 0.059
         }
       },
-      "pass": true
+      "pass": true,
+      "j2_first_contact_deg_below_horizontal": 44
     },
     "crx10ia_l": {
       "model": "crx10ia_l",
@@ -529,7 +531,7 @@
             130.0,
             9.0
           ],
-          "volume_cm3": 208.39,
+          "volume_cm3": 208.46,
           "pass": true
         },
         "02_j1_support_ring.stl": {
@@ -538,9 +540,9 @@
           "extents_mm": [
             111.97,
             111.97,
-            34.5
+            34.4
           ],
-          "volume_cm3": 35.02,
+          "volume_cm3": 34.95,
           "pass": true
         },
         "03_L1_shoulder_column.stl": {
@@ -715,8 +717,8 @@
           "pass": true
         },
         "J1_ring_clearance": {
-          "meas": 0.1,
-          "target": 0.1,
+          "meas": 0.2,
+          "target": 0.2,
           "err": 0.0,
           "pass": true
         }
@@ -792,7 +794,8 @@
           "120": 0.059
         }
       },
-      "pass": true
+      "pass": true,
+      "j2_first_contact_deg_below_horizontal": 44
     },
     "crx20ia_l": {
       "model": "crx20ia_l",
@@ -808,7 +811,7 @@
             130.0,
             9.0
           ],
-          "volume_cm3": 208.39,
+          "volume_cm3": 208.46,
           "pass": true
         },
         "02_j1_support_ring.stl": {
@@ -817,9 +820,9 @@
           "extents_mm": [
             111.97,
             111.97,
-            34.5
+            34.4
           ],
-          "volume_cm3": 35.02,
+          "volume_cm3": 34.95,
           "pass": true
         },
         "03_L1_shoulder_column.stl": {
@@ -994,8 +997,8 @@
           "pass": true
         },
         "J1_ring_clearance": {
-          "meas": 0.1,
-          "target": 0.1,
+          "meas": 0.2,
+          "target": 0.2,
           "err": 0.0,
           "pass": true
         }
@@ -1071,7 +1074,8 @@
           "120": 0.059
         }
       },
-      "pass": true
+      "pass": true,
+      "j2_first_contact_deg_below_horizontal": 44
     }
   },
   "overall_pass": true
