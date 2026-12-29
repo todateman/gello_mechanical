@@ -1,0 +1,561 @@
+{
+  "servo": "FEETECH STS3215",
+  "models": {
+    "crx5ia": {
+      "model": "crx5ia",
+      "servo": "FEETECH STS3215",
+      "display_name": "CRX-5iA (CRX/5-10A)",
+      "link_group": "crx5ia",
+      "alpha": 0.45,
+      "reach_mm": 447.09,
+      "real_reach_mm": 993.54,
+      "scaled_links_mm": {
+        "D1": 83.25,
+        "A2": 184.5,
+        "A3": 193.5,
+        "D5": 58.5,
+        "D6": 65.25
+      },
+      "parts": {
+        "01_base": {
+          "common": true,
+          "print_bbox_mm": [
+            190.01,
+            130.01,
+            9.01
+          ],
+          "volume_cm3": 208.46,
+          "est_mass_pla_40pct_g": 168.0
+        },
+        "02_j1_support_ring": {
+          "common": true,
+          "print_bbox_mm": [
+            112.0,
+            112.0,
+            34.44
+          ],
+          "volume_cm3": 34.96,
+          "est_mass_pla_40pct_g": 28.2
+        },
+        "03_L1_shoulder_column": {
+          "common": false,
+          "print_bbox_mm": [
+            158.02,
+            92.0,
+            87.86
+          ],
+          "volume_cm3": 142.59,
+          "est_mass_pla_40pct_g": 114.9
+        },
+        "04_L2_upper_arm": {
+          "common": false,
+          "print_bbox_mm": [
+            239.15,
+            47.51,
+            9.01
+          ],
+          "volume_cm3": 66.95,
+          "est_mass_pla_40pct_g": 54.0
+        },
+        "05_L3_elbow_bracket": {
+          "common": true,
+          "print_bbox_mm": [
+            73.21,
+            38.4,
+            47.51
+          ],
+          "volume_cm3": 28.16,
+          "est_mass_pla_40pct_g": 22.7
+        },
+        "06_L4_forearm": {
+          "common": false,
+          "print_bbox_mm": [
+            47.01,
+            156.51,
+            36.01
+          ],
+          "volume_cm3": 56.62,
+          "est_mass_pla_40pct_g": 45.6
+        },
+        "07_L5_wrist_offset": {
+          "common": false,
+          "print_bbox_mm": [
+            83.11,
+            48.65,
+            36.01
+          ],
+          "volume_cm3": 34.54,
+          "est_mass_pla_40pct_g": 27.8
+        },
+        "08_gripper_handle": {
+          "common": true,
+          "print_bbox_mm": [
+            46.01,
+            116.5,
+            54.1
+          ],
+          "volume_cm3": 61.87,
+          "est_mass_pla_40pct_g": 49.9
+        },
+        "09_gripper_trigger": {
+          "common": true,
+          "print_bbox_mm": [
+            33.5,
+            69.5,
+            16.51
+          ],
+          "volume_cm3": 8.8,
+          "est_mass_pla_40pct_g": 7.1
+        },
+        "11_band_spool": {
+          "common": true,
+          "print_bbox_mm": [
+            12.03,
+            12.02,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "est_mass_pla_40pct_g": 0.7
+        },
+        "10_wedge_30deg": {
+          "common": true,
+          "print_bbox_mm": [
+            190.0,
+            152.58,
+            77.0
+          ],
+          "volume_cm3": 444.63,
+          "est_mass_pla_40pct_g": 358.4
+        }
+      }
+    },
+    "crx10ia": {
+      "model": "crx10ia",
+      "servo": "FEETECH STS3215",
+      "display_name": "CRX-10iA (CRX/10-12A)",
+      "link_group": "crx10ia",
+      "alpha": 0.35,
+      "reach_mm": 437.16,
+      "real_reach_mm": 1249.04,
+      "scaled_links_mm": {
+        "D1": 85.75,
+        "A2": 189.0,
+        "A3": 189.0,
+        "D5": 52.5,
+        "D6": 56.0
+      },
+      "parts": {
+        "01_base": {
+          "common": true,
+          "print_bbox_mm": [
+            190.01,
+            130.01,
+            9.01
+          ],
+          "volume_cm3": 208.46,
+          "est_mass_pla_40pct_g": 168.0
+        },
+        "02_j1_support_ring": {
+          "common": true,
+          "print_bbox_mm": [
+            112.0,
+            112.0,
+            34.44
+          ],
+          "volume_cm3": 34.96,
+          "est_mass_pla_40pct_g": 28.2
+        },
+        "03_L1_shoulder_column": {
+          "common": false,
+          "print_bbox_mm": [
+            158.02,
+            92.0,
+            90.36
+          ],
+          "volume_cm3": 145.35,
+          "est_mass_pla_40pct_g": 117.1
+        },
+        "04_L2_upper_arm": {
+          "common": false,
+          "print_bbox_mm": [
+            246.0,
+            47.51,
+            9.01
+          ],
+          "volume_cm3": 68.89,
+          "est_mass_pla_40pct_g": 55.5
+        },
+        "05_L3_elbow_bracket": {
+          "common": true,
+          "print_bbox_mm": [
+            73.21,
+            38.4,
+            47.51
+          ],
+          "volume_cm3": 28.16,
+          "est_mass_pla_40pct_g": 22.7
+        },
+        "06_L4_forearm": {
+          "common": false,
+          "print_bbox_mm": [
+            47.01,
+            152.01,
+            36.01
+          ],
+          "volume_cm3": 55.17,
+          "est_mass_pla_40pct_g": 44.5
+        },
+        "07_L5_wrist_offset": {
+          "common": false,
+          "print_bbox_mm": [
+            77.11,
+            39.4,
+            36.01
+          ],
+          "volume_cm3": 29.51,
+          "est_mass_pla_40pct_g": 23.8
+        },
+        "08_gripper_handle": {
+          "common": true,
+          "print_bbox_mm": [
+            46.01,
+            116.5,
+            54.1
+          ],
+          "volume_cm3": 61.87,
+          "est_mass_pla_40pct_g": 49.9
+        },
+        "09_gripper_trigger": {
+          "common": true,
+          "print_bbox_mm": [
+            33.5,
+            69.5,
+            16.51
+          ],
+          "volume_cm3": 8.8,
+          "est_mass_pla_40pct_g": 7.1
+        },
+        "11_band_spool": {
+          "common": true,
+          "print_bbox_mm": [
+            12.03,
+            12.02,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "est_mass_pla_40pct_g": 0.7
+        },
+        "10_wedge_30deg": {
+          "common": true,
+          "print_bbox_mm": [
+            190.0,
+            152.58,
+            77.0
+          ],
+          "volume_cm3": 444.63,
+          "est_mass_pla_40pct_g": 358.4
+        }
+      }
+    },
+    "crx10ia_l": {
+      "model": "crx10ia_l",
+      "servo": "FEETECH STS3215",
+      "display_name": "CRX-10iA/L (CRX/10-14A)",
+      "link_group": "crx10ia_l_and_20ia_l",
+      "alpha": 0.35,
+      "reach_mm": 496.28,
+      "real_reach_mm": 1417.96,
+      "scaled_links_mm": {
+        "D1": 85.75,
+        "A2": 248.5,
+        "A3": 189.0,
+        "D5": 52.5,
+        "D6": 56.0
+      },
+      "parts": {
+        "01_base": {
+          "common": true,
+          "print_bbox_mm": [
+            190.01,
+            130.01,
+            9.01
+          ],
+          "volume_cm3": 208.46,
+          "est_mass_pla_40pct_g": 168.0
+        },
+        "02_j1_support_ring": {
+          "common": true,
+          "print_bbox_mm": [
+            112.0,
+            112.0,
+            34.44
+          ],
+          "volume_cm3": 34.96,
+          "est_mass_pla_40pct_g": 28.2
+        },
+        "03_L1_shoulder_column": {
+          "common": false,
+          "print_bbox_mm": [
+            158.02,
+            92.0,
+            90.36
+          ],
+          "volume_cm3": 145.35,
+          "est_mass_pla_40pct_g": 117.1
+        },
+        "04_L2_upper_arm": {
+          "common": false,
+          "print_bbox_mm": [
+            305.5,
+            47.51,
+            9.01
+          ],
+          "volume_cm3": 88.17,
+          "est_mass_pla_40pct_g": 71.1
+        },
+        "05_L3_elbow_bracket": {
+          "common": true,
+          "print_bbox_mm": [
+            73.21,
+            38.4,
+            47.51
+          ],
+          "volume_cm3": 28.16,
+          "est_mass_pla_40pct_g": 22.7
+        },
+        "06_L4_forearm": {
+          "common": false,
+          "print_bbox_mm": [
+            47.01,
+            152.01,
+            36.01
+          ],
+          "volume_cm3": 55.17,
+          "est_mass_pla_40pct_g": 44.5
+        },
+        "07_L5_wrist_offset": {
+          "common": false,
+          "print_bbox_mm": [
+            77.11,
+            39.4,
+            36.01
+          ],
+          "volume_cm3": 29.51,
+          "est_mass_pla_40pct_g": 23.8
+        },
+        "08_gripper_handle": {
+          "common": true,
+          "print_bbox_mm": [
+            46.01,
+            116.5,
+            54.1
+          ],
+          "volume_cm3": 61.87,
+          "est_mass_pla_40pct_g": 49.9
+        },
+        "09_gripper_trigger": {
+          "common": true,
+          "print_bbox_mm": [
+            33.5,
+            69.5,
+            16.51
+          ],
+          "volume_cm3": 8.8,
+          "est_mass_pla_40pct_g": 7.1
+        },
+        "11_band_spool": {
+          "common": true,
+          "print_bbox_mm": [
+            12.03,
+            12.02,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "est_mass_pla_40pct_g": 0.7
+        },
+        "04a_L2_upper_arm_splitA": {
+          "common": false,
+          "optional_split_for_220mm_bed": true,
+          "print_bbox_mm": [
+            181.25,
+            36.01,
+            9.01
+          ],
+          "volume_cm3": 46.38,
+          "est_mass_pla_40pct_g": 37.4
+        },
+        "04b_L2_upper_arm_splitB": {
+          "common": false,
+          "optional_split_for_220mm_bed": true,
+          "print_bbox_mm": [
+            160.25,
+            47.51,
+            9.01
+          ],
+          "volume_cm3": 41.26,
+          "est_mass_pla_40pct_g": 33.3
+        },
+        "10_wedge_30deg": {
+          "common": true,
+          "print_bbox_mm": [
+            190.0,
+            152.58,
+            77.0
+          ],
+          "volume_cm3": 444.63,
+          "est_mass_pla_40pct_g": 358.4
+        }
+      }
+    },
+    "crx20ia_l": {
+      "model": "crx20ia_l",
+      "servo": "FEETECH STS3215",
+      "display_name": "CRX-20iA/L (CRX/20-14A)",
+      "link_group": "crx10ia_l_and_20ia_l",
+      "alpha": 0.35,
+      "reach_mm": 496.28,
+      "real_reach_mm": 1417.96,
+      "scaled_links_mm": {
+        "D1": 85.75,
+        "A2": 248.5,
+        "A3": 189.0,
+        "D5": 52.5,
+        "D6": 56.0
+      },
+      "parts": {
+        "01_base": {
+          "common": true,
+          "print_bbox_mm": [
+            190.01,
+            130.01,
+            9.01
+          ],
+          "volume_cm3": 208.46,
+          "est_mass_pla_40pct_g": 168.0
+        },
+        "02_j1_support_ring": {
+          "common": true,
+          "print_bbox_mm": [
+            112.0,
+            112.0,
+            34.44
+          ],
+          "volume_cm3": 34.96,
+          "est_mass_pla_40pct_g": 28.2
+        },
+        "03_L1_shoulder_column": {
+          "common": false,
+          "print_bbox_mm": [
+            158.02,
+            92.0,
+            90.36
+          ],
+          "volume_cm3": 145.35,
+          "est_mass_pla_40pct_g": 117.1
+        },
+        "04_L2_upper_arm": {
+          "common": false,
+          "print_bbox_mm": [
+            305.5,
+            47.51,
+            9.01
+          ],
+          "volume_cm3": 88.17,
+          "est_mass_pla_40pct_g": 71.1
+        },
+        "05_L3_elbow_bracket": {
+          "common": true,
+          "print_bbox_mm": [
+            73.21,
+            38.4,
+            47.51
+          ],
+          "volume_cm3": 28.16,
+          "est_mass_pla_40pct_g": 22.7
+        },
+        "06_L4_forearm": {
+          "common": false,
+          "print_bbox_mm": [
+            47.01,
+            152.01,
+            36.01
+          ],
+          "volume_cm3": 55.17,
+          "est_mass_pla_40pct_g": 44.5
+        },
+        "07_L5_wrist_offset": {
+          "common": false,
+          "print_bbox_mm": [
+            77.11,
+            39.4,
+            36.01
+          ],
+          "volume_cm3": 29.51,
+          "est_mass_pla_40pct_g": 23.8
+        },
+        "08_gripper_handle": {
+          "common": true,
+          "print_bbox_mm": [
+            46.01,
+            116.5,
+            54.1
+          ],
+          "volume_cm3": 61.87,
+          "est_mass_pla_40pct_g": 49.9
+        },
+        "09_gripper_trigger": {
+          "common": true,
+          "print_bbox_mm": [
+            33.5,
+            69.5,
+            16.51
+          ],
+          "volume_cm3": 8.8,
+          "est_mass_pla_40pct_g": 7.1
+        },
+        "11_band_spool": {
+          "common": true,
+          "print_bbox_mm": [
+            12.03,
+            12.02,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "est_mass_pla_40pct_g": 0.7
+        },
+        "04a_L2_upper_arm_splitA": {
+          "common": false,
+          "optional_split_for_220mm_bed": true,
+          "print_bbox_mm": [
+            181.25,
+            36.01,
+            9.01
+          ],
+          "volume_cm3": 46.38,
+          "est_mass_pla_40pct_g": 37.4
+        },
+        "04b_L2_upper_arm_splitB": {
+          "common": false,
+          "optional_split_for_220mm_bed": true,
+          "print_bbox_mm": [
+            160.25,
+            47.51,
+            9.01
+          ],
+          "volume_cm3": 41.26,
+          "est_mass_pla_40pct_g": 33.3
+        },
+        "10_wedge_30deg": {
+          "common": true,
+          "print_bbox_mm": [
+            190.0,
+            152.58,
+            77.0
+          ],
+          "volume_cm3": 444.63,
+          "est_mass_pla_40pct_g": 358.4
+        }
+      }
+    }
+  }
+}
