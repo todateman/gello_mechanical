@@ -62,6 +62,6 @@ Masses are estimates for PLA at 40 % infill, without supports. The denser
 
 | Folder | Robot | Links `03_L1` to `07_L5` (g) | Total without / with wedge (g) |
 |---|---|---|---|
-| `crx5ia` | CRX-5iA | 169 | 320 / 540 |
-| `crx10ia` | CRX-10iA | 168 | 319 / 538 |
-| `crx10ia_l_and_20ia_l` | CRX-10iA/L, CRX-20iA/L | 159 | 310 / 530 |
+| `crx5ia` | CRX-5iA | 173 | 324 / 544 |
+| `crx10ia` | CRX-10iA | 172 | 323 / 542 |
+| `crx10ia_l_and_20ia_l` | CRX-10iA/L, CRX-20iA/L | 162 | 313 / 533 |

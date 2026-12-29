@@ -40,7 +40,7 @@
             71.75
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 78.83,
+          "volume_cm3": 83.67,
           "pass": true
         },
         "04_L2_upper_arm.stl": {
@@ -245,7 +245,7 @@
         "cable_grooves": []
       },
       "static_moments": {
-        "moving_mass_g": 316.4,
+        "moving_mass_g": 320.3,
         "j1_overturning_nm": 0.73,
         "j2_root_nm": 0.692,
         "xl330_m288_stall_nm_at_5v": 0.52
@@ -329,7 +329,7 @@
             74.25
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 80.53,
+          "volume_cm3": 85.59,
           "pass": true
         },
         "04_L2_upper_arm.stl": {
@@ -534,7 +534,7 @@
         "cable_grooves": []
       },
       "static_moments": {
-        "moving_mass_g": 314.9,
+        "moving_mass_g": 319.0,
         "j1_overturning_nm": 0.713,
         "j2_root_nm": 0.675,
         "xl330_m288_stall_nm_at_5v": 0.52
@@ -618,7 +618,7 @@
             62.0
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 72.18,
+          "volume_cm3": 76.21,
           "pass": true
         },
         "04_L2_upper_arm.stl": {
@@ -823,7 +823,7 @@
         "cable_grooves": []
       },
       "static_moments": {
-        "moving_mass_g": 306.2,
+        "moving_mass_g": 309.4,
         "j1_overturning_nm": 0.709,
         "j2_root_nm": 0.675,
         "xl330_m288_stall_nm_at_5v": 0.52
@@ -907,7 +907,7 @@
             62.0
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 72.18,
+          "volume_cm3": 76.21,
           "pass": true
         },
         "04_L2_upper_arm.stl": {
@@ -1112,7 +1112,7 @@
         "cable_grooves": []
       },
       "static_moments": {
-        "moving_mass_g": 306.2,
+        "moving_mass_g": 309.4,
         "j1_overturning_nm": 0.709,
         "j2_root_nm": 0.675,
         "xl330_m288_stall_nm_at_5v": 0.52

@@ -146,6 +146,9 @@ Pass a #16 band (60 mm folded) under the hook bar and put both ends on the spool
   bands. ROBOTIS gives no permitted shaft load for the XL330 in its e-Manual, so
   use as few bands as you can. Check now and then that the J2 horn has no play and
   that its screws are tight.
+- A stress estimate for the CRX-10iA in PLA with the print settings above gives a
+  safety factor of 2.5 for `03_L1` and 2.4 for the tail of `04_L2`, at a pull of
+  30 N kept up for about 80 days. It has not been tested on printed parts.
 - The bands do not hold the arm in every pose. With the arm stretched out level,
   they carry about half to two thirds of the load. Support the arm before you let
   go.

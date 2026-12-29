@@ -471,12 +471,15 @@ def build_l1(cfg):
 
     sole = make_cyl((0.0, J1Y, 0.0), (0.0, J1Y + T, 0.0), SKIRT_R)
     sole_ext = make_box(0.0, X1, J1Y, J1Y + T, -R, R)
-    col_rect = make_box(X1 - T, X1, J1Y, Y_ARM, -R, R)
+    top = Y_ARM + 10.0   # just above the J2 servo; the column keeps its full width up to here
+    col_rect = make_box(X1 - T, X1, J1Y, top, -R, R)
     col_top = make_cyl((X1 - T, Y_ARM, 0.0), (X1, Y_ARM, 0.0), R)
 
     # Twin side gussets at |Z|=11.0..14.5 clear J1 horn screws (|Z|<=8.2) & J2 body screws (|Z|<=10.2)
-    # They run up to the J2 axis: the bands pull outside L2 and so bend the column sideways.
-    pts_2d = [(-10.0, J1Y + T - 0.5), (X1 - T + 0.5, J1Y + T - 0.5), (X1 - T + 0.5, Y_ARM), (X1 - T - 6.0, Y_ARM)]
+    # They run past the J2 axis: the bands pull outside L2 and so bend the column sideways, which
+    # pulls its printed layers apart. Ending the gussets lower concentrates that at their tips.
+    pts_2d = [(-26.0, J1Y + T - 0.5), (X1 - T + 0.5, J1Y + T - 0.5), (X1 - T + 0.5, top),
+              (X1 - T - 1.0, top), (X1 - T - 14.0, Y_ARM)]
     gusset_pos = (
         cq.Workplane(cq.Plane(origin=(0, 0, 11.0), xDir=(1, 0, 0), normal=(0, 0, 1)))
         .polyline(pts_2d).close().extrude(R - 11.0)
