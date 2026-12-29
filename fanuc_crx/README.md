@@ -14,8 +14,8 @@ pockets, screw patterns, plate thickness) stays 1:1.
 
 ## Models
 
-All models share the base, J1 support ring, gripper handle, trigger and
-optional wedge. Only the five links `03_L1` to `07_L5` differ. CRX-10iA/L and
+All models share the base, J1 support ring, gripper handle, trigger, band
+spool and optional wedge. Only the five links `03_L1` to `07_L5` differ. CRX-10iA/L and
 CRX-20iA/L use the same links.
 
 | | CRX-5iA | CRX-10iA (CRX-10/12A) | CRX-10iA/L and CRX-20iA/L |
@@ -36,7 +36,7 @@ non-spherical, as on the real arm.
 
 - [`stl_models/`](stl_models): STLs in print orientation. Print everything in
   `common/` (the wedge is optional) plus **one** link folder for your robot.
-- [`Gello_CRX10iA.3mf`](Gello_CRX10iA.3mf): Bambu Studio project with all ten
+- [`Gello_CRX10iA.3mf`](Gello_CRX10iA.3mf): Bambu Studio project with all eleven
   CRX-10iA parts, set up for a Bambu Lab A1.
 - [`step/models/`](step/models): the same parts as STEP.
 - [`step/assembly/`](step/assembly): assemblies per robot: plain,
@@ -48,13 +48,22 @@ non-spherical, as on the real arm.
 
 ## Printing
 
-PLA+ or PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 35 to 40 % infill.
+PLA+ or PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 35 to 40 % infill, except
+`03_L1_shoulder_column` (6 walls, 60 % infill) and `04_L2_upper_arm` (6 walls,
+40 %), which carry the load of the J2 rubber bands. The 3MF project has these
+settings.
 
 - **Enable supports.** The flange pads of `02_j1_support_ring` and the sloped
   plate of `10_wedge_30deg` overhang in the supplied orientation, and the
   links have smaller overhangs. The 3MF project uses automatic tree supports.
-- On a 220 x 220 mm bed, `04_L2_upper_arm` for the CRX-10iA/L and 20iA/L
-  (242 mm long) must be placed diagonally. All other parts fit straight.
+- `04_L2_upper_arm` is 245 mm (CRX-5iA), 249.5 mm (CRX-10iA) or 264 mm
+  (CRX-10iA/L and 20iA/L) long. Place it diagonally on the bed. All other parts
+  fit a 220 x 220 mm bed straight.
+- `02_j1_support_ring` is 25.8 mm tall, for a 0.2 mm running gap under `03_L1`.
+  Check that J1 turns freely, and sand the top of the ring if it rubs.
+
+If you printed an earlier version, print `01_base`, `02_j1_support_ring`,
+`03_L1` and `04_L2` again and add `11_band_spool`. The other parts are unchanged.
 
 ## Assembly
 
@@ -68,21 +77,87 @@ PLA+ or PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 35 to 40 % infill.
 2. Press four M3 nuts into the underside of `01_base` and bolt on
    `02_j1_support_ring` with four M3x10 screws. Fix the J1 servo from below
    with four M2x8 tapping screws.
-3. Build the chain from `03_L1` to `07_L5`, following the `_with_motors`
+   - Lay the J1 cables in the two grooves under the base and bring them up through
+     the slots: the one at -X leads to J2, the diagonal one to the U2D2. The base
+     can then stand flat on a desk, without the wedge.
+3. Bolt `11_band_spool` to the tail of `04_L2` with an M4x25 button-head screw
+   from the inner face and an M4 nut on the spool. Do this first, because the
+   J2 servo covers the screw later.
+4. Build the chain from `03_L1` to `07_L5`, following the `_with_motors`
    assembly for your robot. Each servo takes four M2x6 tapping screws on the
    horn side and four M2x8 on the body side.
    - J4: the long end of the servo body points to -X, away from the L3 arm.
    - J6: the long end points to +X (inwards) on the CRX-5iA and 10iA, and to
      -X (outwards) on the CRX-10iA/L and 20iA/L.
-   - Use the longer X3P cables for J2 to J3 and J4 to J5. The supplied 180 mm
-     cables are too short.
-4. Bolt `08_gripper_handle` to the J6 horn, then fit the ID 7 servo,
+   - Fix `06_L4` to the J4 horn before fitting the J5 servo. With the servo in
+     place, only a screwdriver with a thin shaft of 90 mm (CRX-10iA/L and 20iA/L)
+     or 120 mm still reaches the screws.
+   - Use the longer X3P cables for J1 to J2, J2 to J3 and J4 to J5. The supplied
+     180 mm cables are too short, or leave no slack at J1. Try the whole range of
+     J1 by hand.
+5. Bolt `08_gripper_handle` to the J6 horn, then fit the ID 7 servo,
    `09_gripper_trigger` and its return spring or rubber band.
-5. Hook rubber bands over the pins at J2 and J3 for gravity compensation.
-6. For a tilted mount, bolt the base to `10_wedge_30deg` with four M5x25
+6. Fit the gravity-compensation bands (see below).
+7. For a tilted mount, bolt the base to `10_wedge_30deg` with four M5x25
    screws and nuts.
 
 <img src="renders/detail_and_30deg_views.png" width="800">
+
+### Range of J2
+
+J2 cannot turn a full circle. Below horizontal, the upper arm meets the edge of
+the base:
+
+| | CRX-5iA | CRX-10iA | CRX-10iA/L and CRX-20iA/L |
+|---|---|---|---|
+| First contact, below horizontal | 51° | 52° | 47° |
+
+Stay within 40° below horizontal. Upwards and over to the back, J2 is clear up to
+210° from horizontal. These limits are for the upper arm alone: with the elbow
+bent, the forearm or the handle can touch the base or the desk earlier.
+
+With the base flat on a desk and the arm stretched out level, the handle clears
+the desk surface by only 1 mm (CRX-5iA) or 4 mm (CRX-10iA), and reaches 8.5 mm
+below it on the CRX-10iA/L and 20iA/L. Put the base at the edge of the desk or on
+a board if you need those poses.
+
+### Gravity load and rubber bands at J2
+
+With the arm stretched out horizontally, the estimated moment at J2 is 0.68 to
+0.69 N·m. The XL330-M288 stalls at 0.52 N·m at 5 V, so the motor cannot hold the
+arm in that pose. Rubber bands, gear friction and the operator's hand carry the
+load.
+
+The bands run from the spool on the tail of `04_L2` down to the hook on `03_L1`.
+Pass a #16 band (60 mm folded) under the hook bar and put both ends on the spool.
+
+| | Start with | Never more than | Mean J2 moment, without → with the most bands |
+|---|---|---|---|
+| CRX-5iA and 10iA, flat on a desk | 2 bands | 3 bands | 0.49 → 0.09 N·m |
+| CRX-5iA and 10iA, on the 30° wedge | 1 band | 2 bands | 0.33 → 0.16 N·m |
+| CRX-10iA/L and 20iA/L, flat on a desk | 2 bands | 4 bands | 0.48 → 0.12 N·m |
+| CRX-10iA/L and 20iA/L, on the 30° wedge | 1 band | 3 bands | 0.31 → 0.18 N·m |
+
+- The figures are averages over poses in an assumed working range. The stiffness
+  of the rubber is assumed too, so take the counts as a guide: add one band at a
+  time while holding the arm, and stop as soon as it no longer sinks. With too
+  many, or with the arm folded back, it can swing up instead.
+- The bands pull on the horn of the J2 servo: about 20 to 25 N with the most
+  bands. ROBOTIS gives no permitted shaft load for the XL330 in its e-Manual, so
+  use as few bands as you can. Check now and then that the J2 horn has no play and
+  that its screws are tight.
+- A stress estimate for the CRX-10iA in PLA with the print settings above gives a
+  safety factor of 2.5 for `03_L1` and 2.4 for the tail of `04_L2`, at a pull of
+  30 N kept up for about 80 days. It has not been tested on printed parts.
+- The bands do not hold the arm in every pose. With the arm stretched out level,
+  they carry about half to two thirds of the load. Support the arm before you let
+  go.
+- Take the bands off when the arm is not in use, and replace them when they crack.
+- Two pins at J3 take bands in the same way as before.
+- The hook sweeps a radius of about 105 mm, 26 mm above the base. Keep clamps,
+  cables and fingers out of its way.
+
+### Software
 
 For software, see [gello_software](https://github.com/wuphilipp/gello_software).
 With the servos mounted as above, the joint signs relative to the FANUC URDF
@@ -101,7 +176,7 @@ python scripts/generate_gello_crx10ia.py --model all
 # Try another scale without touching the files here
 python scripts/generate_gello_crx10ia.py --model crx10ia_l --alpha 0.32 --out-dir /tmp/crx
 
-# Check all models; rewrites renders/verification_report.json and the comparison image
+# Check all models; rewrites the images and report in renders/
 python scripts/verify_and_render.py
 ```
 
@@ -113,9 +188,14 @@ python scripts/verify_and_render.py
 - the joint axes match the scaled URDF dimensions;
 - a screwdriver has straight access to all 56 M2 screws;
 - parts do not collide in the home pose, or when each joint alone turns
-  through 360° in 30° steps (checked against neighbouring parts only).
+  through 360° in 30° steps (checked against neighbouring parts only). J2 is
+  swept from -210° to +40° from horizontal, with the base included, and the angle
+  of first contact is reported;
+- the gap between the support ring and `03_L1` is 0.2 mm, measured from the servo
+  seat in the base;
+- a cable fits through both grooves under the base.
 
-It does not cover combined joint motions, cables, print tolerances or strength.
+It does not cover combined joint motions, real cables, print tolerances or strength.
 
 ## Coordinate frame
 

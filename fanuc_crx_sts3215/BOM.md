@@ -47,7 +47,7 @@ Masses are estimates for PLA at 40 % infill, without supports.
 | Part | Size (mm) | Mass (g) |
 |---|---|---|
 | `01_base` | 190 x 130 x 9 | 168 |
-| `02_j1_support_ring` | 112 x 112 x 34.5 | 28 |
+| `02_j1_support_ring` | 112 x 112 x 34.4 | 28 |
 | `05_L3_elbow_bracket` | 73.2 x 38.4 x 47.5 | 23 |
 | `08_gripper_handle` | 46 x 116.5 x 54.1 | 50 |
 | `09_gripper_trigger` | 33.5 x 69.5 x 16.5 | 7 |

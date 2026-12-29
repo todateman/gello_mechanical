@@ -27,38 +27,38 @@
             100.01,
             8.01
           ],
-          "volume_cm3": 123.81,
-          "est_mass_pla_40pct_g": 99.8
+          "volume_cm3": 119.71,
+          "est_mass_pla_40pct_g": 96.5
         },
         "02_j1_support_ring": {
           "common": true,
           "print_bbox_mm": [
             83.02,
             83.02,
-            25.94
+            25.84
           ],
-          "volume_cm3": 19.22,
+          "volume_cm3": 19.17,
           "est_mass_pla_40pct_g": 15.5
         },
         "03_L1_shoulder_column": {
           "common": false,
           "print_bbox_mm": [
-            66.0,
-            66.02,
-            82.26
+            127.01,
+            72.0,
+            71.76
           ],
-          "volume_cm3": 43.0,
-          "est_mass_pla_40pct_g": 34.7
+          "volume_cm3": 83.68,
+          "est_mass_pla_40pct_g": 67.4
         },
         "04_L2_upper_arm": {
           "common": false,
           "print_bbox_mm": [
-            213.5,
+            245.0,
             39.51,
             8.01
           ],
-          "volume_cm3": 46.33,
-          "est_mass_pla_40pct_g": 37.3
+          "volume_cm3": 50.85,
+          "est_mass_pla_40pct_g": 41.0
         },
         "05_L3_elbow_bracket": {
           "common": false,
@@ -110,6 +110,16 @@
           "volume_cm3": 6.14,
           "est_mass_pla_40pct_g": 4.9
         },
+        "11_band_spool": {
+          "common": true,
+          "print_bbox_mm": [
+            12.03,
+            12.02,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "est_mass_pla_40pct_g": 0.7
+        },
         "10_wedge_30deg": {
           "common": true,
           "print_bbox_mm": [
@@ -149,38 +159,38 @@
             100.01,
             8.01
           ],
-          "volume_cm3": 123.81,
-          "est_mass_pla_40pct_g": 99.8
+          "volume_cm3": 119.71,
+          "est_mass_pla_40pct_g": 96.5
         },
         "02_j1_support_ring": {
           "common": true,
           "print_bbox_mm": [
             83.02,
             83.02,
-            25.94
+            25.84
           ],
-          "volume_cm3": 19.22,
+          "volume_cm3": 19.17,
           "est_mass_pla_40pct_g": 15.5
         },
         "03_L1_shoulder_column": {
           "common": false,
           "print_bbox_mm": [
-            66.0,
-            66.02,
-            84.76
+            127.01,
+            72.0,
+            74.26
           ],
-          "volume_cm3": 43.58,
-          "est_mass_pla_40pct_g": 35.1
+          "volume_cm3": 85.6,
+          "est_mass_pla_40pct_g": 69.0
         },
         "04_L2_upper_arm": {
           "common": false,
           "print_bbox_mm": [
-            218.0,
+            249.5,
             39.51,
             8.01
           ],
-          "volume_cm3": 47.37,
-          "est_mass_pla_40pct_g": 38.2
+          "volume_cm3": 51.89,
+          "est_mass_pla_40pct_g": 41.8
         },
         "05_L3_elbow_bracket": {
           "common": false,
@@ -232,6 +242,16 @@
           "volume_cm3": 6.14,
           "est_mass_pla_40pct_g": 4.9
         },
+        "11_band_spool": {
+          "common": true,
+          "print_bbox_mm": [
+            12.03,
+            12.02,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "est_mass_pla_40pct_g": 0.7
+        },
         "10_wedge_30deg": {
           "common": true,
           "print_bbox_mm": [
@@ -271,38 +291,38 @@
             100.01,
             8.01
           ],
-          "volume_cm3": 123.81,
-          "est_mass_pla_40pct_g": 99.8
+          "volume_cm3": 119.71,
+          "est_mass_pla_40pct_g": 96.5
         },
         "02_j1_support_ring": {
           "common": true,
           "print_bbox_mm": [
             83.02,
             83.02,
-            25.94
+            25.84
           ],
-          "volume_cm3": 19.22,
+          "volume_cm3": 19.17,
           "est_mass_pla_40pct_g": 15.5
         },
         "03_L1_shoulder_column": {
           "common": false,
           "print_bbox_mm": [
-            66.0,
-            66.02,
-            72.51
+            127.01,
+            72.0,
+            62.01
           ],
-          "volume_cm3": 40.32,
-          "est_mass_pla_40pct_g": 32.5
+          "volume_cm3": 76.22,
+          "est_mass_pla_40pct_g": 61.4
         },
         "04_L2_upper_arm": {
           "common": false,
           "print_bbox_mm": [
-            242.0,
+            264.0,
             39.51,
             8.01
           ],
-          "volume_cm3": 52.94,
-          "est_mass_pla_40pct_g": 42.7
+          "volume_cm3": 55.79,
+          "est_mass_pla_40pct_g": 45.0
         },
         "05_L3_elbow_bracket": {
           "common": false,
@@ -353,6 +373,16 @@
           ],
           "volume_cm3": 6.14,
           "est_mass_pla_40pct_g": 4.9
+        },
+        "11_band_spool": {
+          "common": true,
+          "print_bbox_mm": [
+            12.03,
+            12.02,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "est_mass_pla_40pct_g": 0.7
         },
         "10_wedge_30deg": {
           "common": true,
@@ -393,38 +423,38 @@
             100.01,
             8.01
           ],
-          "volume_cm3": 123.81,
-          "est_mass_pla_40pct_g": 99.8
+          "volume_cm3": 119.71,
+          "est_mass_pla_40pct_g": 96.5
         },
         "02_j1_support_ring": {
           "common": true,
           "print_bbox_mm": [
             83.02,
             83.02,
-            25.94
+            25.84
           ],
-          "volume_cm3": 19.22,
+          "volume_cm3": 19.17,
           "est_mass_pla_40pct_g": 15.5
         },
         "03_L1_shoulder_column": {
           "common": false,
           "print_bbox_mm": [
-            66.0,
-            66.02,
-            72.51
+            127.01,
+            72.0,
+            62.01
           ],
-          "volume_cm3": 40.32,
-          "est_mass_pla_40pct_g": 32.5
+          "volume_cm3": 76.22,
+          "est_mass_pla_40pct_g": 61.4
         },
         "04_L2_upper_arm": {
           "common": false,
           "print_bbox_mm": [
-            242.0,
+            264.0,
             39.51,
             8.01
           ],
-          "volume_cm3": 52.94,
-          "est_mass_pla_40pct_g": 42.7
+          "volume_cm3": 55.79,
+          "est_mass_pla_40pct_g": 45.0
         },
         "05_L3_elbow_bracket": {
           "common": false,
@@ -475,6 +505,16 @@
           ],
           "volume_cm3": 6.14,
           "est_mass_pla_40pct_g": 4.9
+        },
+        "11_band_spool": {
+          "common": true,
+          "print_bbox_mm": [
+            12.03,
+            12.02,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "est_mass_pla_40pct_g": 0.7
         },
         "10_wedge_30deg": {
           "common": true,

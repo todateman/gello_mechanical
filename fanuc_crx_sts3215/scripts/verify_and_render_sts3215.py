@@ -179,6 +179,9 @@ def verify_model(model: str, out_root: Path):
 
     # 2. Kinematic isomorphism vs official URDF
     M = cfg["motors"]
+    # Running gap as built: servo seat in the base + servo height - ring top
+    seat = asm_shapes["01_base"].intersect(gen.make_box(-3.0, 3.0, -1.0, 1.0, -9.0, -5.0)).val().BoundingBox().ymax
+    ring_gap = seat + cfg["DFH"] - asm_shapes["02_j1_support_ring"].val().BoundingBox().ymax
     checks_kin = {
         "l_base": (M["J2"][0][1], crx["l_base"] * alpha),
         "l_1": (line_dist(M["J1"][0], M["J1"][1], M["J2"][0], M["J2"][1]), 0.0),
@@ -188,7 +191,7 @@ def verify_model(model: str, out_root: Path):
         "l_5 (-X offset)": (-(M["J6"][0][0] - M["J4"][0][0]), crx["l_5"] * alpha),
         "l_6": (M["J6"][0][2] - M["J5"][0][2], crx["l_6"] * alpha),
         "J1_horn_y": (M["J1"][0][1], cfg["DFH"]),
-        "J1_ring_clearance": (M["J1"][0][1] - cfg["RING_TOP_Y"], 0.1),
+        "J1_ring_clearance": (ring_gap, cfg["RING_CLEARANCE"]),
     }
     kin_ok = True
     for k, (meas, target) in checks_kin.items():
@@ -283,6 +286,11 @@ def verify_model(model: str, out_root: Path):
     sweep("J2_usable_-210_to_+40", [S["04_L2_upper_arm"], S["11_band_spool"], MS["J3"]],
           [S["01_base"], S["03_L1_shoulder_column"], MS["J2"], S["02_j1_support_ring"]],
           (0, Y_ARM, 0), (1, Y_ARM, 0), list(range(-210, 41, 10)))
+    rep["j2_first_contact_deg_below_horizontal"] = next(
+        (a for a in range(41, 91) if any(
+            inter_vol(m.rotate((0, Y_ARM, 0), (1, Y_ARM, 0), a), fx) > 1.0
+            for m in (S["04_L2_upper_arm"], S["11_band_spool"], MS["J3"])
+            for fx in (S["01_base"], S["03_L1_shoulder_column"], MS["J2"], S["02_j1_support_ring"]))), None)
     sweep("J3_360", [S["05_L3_elbow_bracket"], MS["J4"], S["06_L4_forearm"]], [S["04_L2_upper_arm"], MS["J3"]], (0, Y_ARM, Z3), (1, Y_ARM, Z3), angs)
     sweep("J4_360", [S["06_L4_forearm"], MS["J5"]], [S["05_L3_elbow_bracket"], MS["J4"], S["04_L2_upper_arm"], MS["J3"]], (0, Y_ARM, Z4H), (0, Y_ARM, Z4H + 1), angs)
     sweep("J5_360", [S["07_L5_wrist_offset"], MS["J6"]], [S["06_L4_forearm"], MS["J5"]], (0, Y_ARM, Z5), (1, Y_ARM, Z5), angs)

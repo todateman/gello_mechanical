@@ -16,7 +16,7 @@
             8.0
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 123.81,
+          "volume_cm3": 119.71,
           "pass": true
         },
         "02_j1_support_ring.stl": {
@@ -25,34 +25,34 @@
           "extents_mm": [
             83.0,
             83.0,
-            25.9
+            25.8
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 19.22,
+          "volume_cm3": 19.17,
           "pass": true
         },
         "03_L1_shoulder_column.stl": {
           "watertight": true,
           "components": 1,
           "extents_mm": [
-            65.98,
-            66.0,
-            82.25
+            127.0,
+            71.99,
+            71.75
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 42.99,
+          "volume_cm3": 83.67,
           "pass": true
         },
         "04_L2_upper_arm.stl": {
           "watertight": true,
           "components": 1,
           "extents_mm": [
-            213.49,
+            245.0,
             39.5,
             8.0
           ],
-          "bed_220mm": "straight",
-          "volume_cm3": 46.33,
+          "bed_220mm": "diagonal_45deg (201mm)",
+          "volume_cm3": 50.85,
           "pass": true
         },
         "05_L3_elbow_bracket.stl": {
@@ -126,6 +126,18 @@
           "bed_220mm": "straight",
           "volume_cm3": 272.22,
           "pass": true
+        },
+        "11_band_spool.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            12.0,
+            12.0,
+            15.5
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 0.92,
+          "pass": true
         }
       },
       "kinematic_checks": {
@@ -176,6 +188,12 @@
           "target": 26.0,
           "err": 0.0,
           "pass": true
+        },
+        "J1_ring_clearance": {
+          "meas": 0.2,
+          "target": 0.2,
+          "err": 0.0,
+          "pass": true
         }
       },
       "screwdriver_access": {
@@ -218,19 +236,58 @@
       "collision_checks": {
         "home_pose": [],
         "J1_360": [],
-        "J2_360": [],
+        "J2_usable_-210_to_+40": [],
         "J3_360": [],
         "J4_360": [],
         "J5_360": [],
         "J6_360": [],
-        "Trigger_squeeze": []
+        "Trigger_squeeze": [],
+        "cable_grooves": []
       },
       "static_moments": {
-        "moving_mass_g": 283.1,
-        "j1_overturning_nm": 0.712,
-        "j2_root_nm": 0.694
+        "moving_mass_g": 320.3,
+        "j1_overturning_nm": 0.73,
+        "j2_root_nm": 0.692,
+        "xl330_m288_stall_nm_at_5v": 0.52
       },
-      "pass": true
+      "pass": true,
+      "j2_first_contact_deg_below_horizontal": 51,
+      "j2_bands": {
+        "moment_per_band_nm": {
+          "0": 0.089,
+          "30": 0.156,
+          "60": 0.175,
+          "90": 0.149,
+          "120": 0.086
+        },
+        "pull_per_band_n": {
+          "0": 2.6,
+          "30": 4.2,
+          "60": 5.5,
+          "90": 6.5,
+          "130": 7.2
+        },
+        "mean_abs_j2_moment_nm_by_band_count": {
+          "flat": [
+            0.499,
+            0.35,
+            0.203,
+            0.092,
+            0.123,
+            0.244,
+            0.39
+          ],
+          "wedge_30deg": [
+            0.332,
+            0.215,
+            0.156,
+            0.19,
+            0.29,
+            0.422,
+            0.57
+          ]
+        }
+      }
     },
     "crx10ia": {
       "model": "crx10ia",
@@ -248,7 +305,7 @@
             8.0
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 123.81,
+          "volume_cm3": 119.71,
           "pass": true
         },
         "02_j1_support_ring.stl": {
@@ -257,34 +314,34 @@
           "extents_mm": [
             83.0,
             83.0,
-            25.9
+            25.8
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 19.22,
+          "volume_cm3": 19.17,
           "pass": true
         },
         "03_L1_shoulder_column.stl": {
           "watertight": true,
           "components": 1,
           "extents_mm": [
-            65.98,
-            66.0,
-            84.75
+            127.0,
+            71.99,
+            74.25
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 43.57,
+          "volume_cm3": 85.59,
           "pass": true
         },
         "04_L2_upper_arm.stl": {
           "watertight": true,
           "components": 1,
           "extents_mm": [
-            217.99,
+            249.5,
             39.5,
             8.0
           ],
-          "bed_220mm": "straight",
-          "volume_cm3": 47.37,
+          "bed_220mm": "diagonal_45deg (204mm)",
+          "volume_cm3": 51.89,
           "pass": true
         },
         "05_L3_elbow_bracket.stl": {
@@ -358,6 +415,18 @@
           "bed_220mm": "straight",
           "volume_cm3": 272.22,
           "pass": true
+        },
+        "11_band_spool.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            12.0,
+            12.0,
+            15.5
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 0.92,
+          "pass": true
         }
       },
       "kinematic_checks": {
@@ -408,6 +477,12 @@
           "target": 26.0,
           "err": 0.0,
           "pass": true
+        },
+        "J1_ring_clearance": {
+          "meas": 0.2,
+          "target": 0.2,
+          "err": 0.0,
+          "pass": true
         }
       },
       "screwdriver_access": {
@@ -450,19 +525,58 @@
       "collision_checks": {
         "home_pose": [],
         "J1_360": [],
-        "J2_360": [],
+        "J2_usable_-210_to_+40": [],
         "J3_360": [],
         "J4_360": [],
         "J5_360": [],
         "J6_360": [],
-        "Trigger_squeeze": []
+        "Trigger_squeeze": [],
+        "cable_grooves": []
       },
       "static_moments": {
-        "moving_mass_g": 280.8,
-        "j1_overturning_nm": 0.694,
-        "j2_root_nm": 0.677
+        "moving_mass_g": 319.0,
+        "j1_overturning_nm": 0.713,
+        "j2_root_nm": 0.675,
+        "xl330_m288_stall_nm_at_5v": 0.52
       },
-      "pass": true
+      "pass": true,
+      "j2_first_contact_deg_below_horizontal": 52,
+      "j2_bands": {
+        "moment_per_band_nm": {
+          "0": 0.09,
+          "30": 0.159,
+          "60": 0.181,
+          "90": 0.156,
+          "120": 0.092
+        },
+        "pull_per_band_n": {
+          "0": 2.7,
+          "30": 4.2,
+          "60": 5.6,
+          "90": 6.6,
+          "130": 7.4
+        },
+        "mean_abs_j2_moment_nm_by_band_count": {
+          "flat": [
+            0.485,
+            0.332,
+            0.181,
+            0.079,
+            0.142,
+            0.28,
+            0.433
+          ],
+          "wedge_30deg": [
+            0.32,
+            0.201,
+            0.152,
+            0.201,
+            0.314,
+            0.458,
+            0.611
+          ]
+        }
+      }
     },
     "crx10ia_l": {
       "model": "crx10ia_l",
@@ -480,7 +594,7 @@
             8.0
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 123.81,
+          "volume_cm3": 119.71,
           "pass": true
         },
         "02_j1_support_ring.stl": {
@@ -489,34 +603,34 @@
           "extents_mm": [
             83.0,
             83.0,
-            25.9
+            25.8
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 19.22,
+          "volume_cm3": 19.17,
           "pass": true
         },
         "03_L1_shoulder_column.stl": {
           "watertight": true,
           "components": 1,
           "extents_mm": [
-            65.98,
-            66.0,
-            72.5
+            127.0,
+            71.99,
+            62.0
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 40.31,
+          "volume_cm3": 76.21,
           "pass": true
         },
         "04_L2_upper_arm.stl": {
           "watertight": true,
           "components": 1,
           "extents_mm": [
-            241.99,
+            264.0,
             39.5,
             8.0
           ],
-          "bed_220mm": "diagonal_45deg (199mm)",
-          "volume_cm3": 52.94,
+          "bed_220mm": "diagonal_45deg (215mm)",
+          "volume_cm3": 55.78,
           "pass": true
         },
         "05_L3_elbow_bracket.stl": {
@@ -590,6 +704,18 @@
           "bed_220mm": "straight",
           "volume_cm3": 272.22,
           "pass": true
+        },
+        "11_band_spool.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            12.0,
+            12.0,
+            15.5
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 0.92,
+          "pass": true
         }
       },
       "kinematic_checks": {
@@ -640,6 +766,12 @@
           "target": 26.0,
           "err": 0.0,
           "pass": true
+        },
+        "J1_ring_clearance": {
+          "meas": 0.2,
+          "target": 0.2,
+          "err": 0.0,
+          "pass": true
         }
       },
       "screwdriver_access": {
@@ -682,19 +814,58 @@
       "collision_checks": {
         "home_pose": [],
         "J1_360": [],
-        "J2_360": [],
+        "J2_usable_-210_to_+40": [],
         "J3_360": [],
         "J4_360": [],
         "J5_360": [],
         "J6_360": [],
-        "Trigger_squeeze": []
+        "Trigger_squeeze": [],
+        "cable_grooves": []
       },
       "static_moments": {
-        "moving_mass_g": 277.5,
-        "j1_overturning_nm": 0.692,
-        "j2_root_nm": 0.675
+        "moving_mass_g": 309.4,
+        "j1_overturning_nm": 0.709,
+        "j2_root_nm": 0.675,
+        "xl330_m288_stall_nm_at_5v": 0.52
       },
-      "pass": true
+      "pass": true,
+      "j2_first_contact_deg_below_horizontal": 47,
+      "j2_bands": {
+        "moment_per_band_nm": {
+          "0": 0.067,
+          "30": 0.106,
+          "60": 0.114,
+          "90": 0.092,
+          "120": 0.047
+        },
+        "pull_per_band_n": {
+          "0": 2.6,
+          "30": 3.8,
+          "60": 4.8,
+          "90": 5.6,
+          "130": 6.1
+        },
+        "mean_abs_j2_moment_nm_by_band_count": {
+          "flat": [
+            0.478,
+            0.38,
+            0.282,
+            0.19,
+            0.124,
+            0.115,
+            0.154
+          ],
+          "wedge_30deg": [
+            0.307,
+            0.236,
+            0.192,
+            0.181,
+            0.203,
+            0.254,
+            0.323
+          ]
+        }
+      }
     },
     "crx20ia_l": {
       "model": "crx20ia_l",
@@ -712,7 +883,7 @@
             8.0
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 123.81,
+          "volume_cm3": 119.71,
           "pass": true
         },
         "02_j1_support_ring.stl": {
@@ -721,34 +892,34 @@
           "extents_mm": [
             83.0,
             83.0,
-            25.9
+            25.8
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 19.22,
+          "volume_cm3": 19.17,
           "pass": true
         },
         "03_L1_shoulder_column.stl": {
           "watertight": true,
           "components": 1,
           "extents_mm": [
-            65.98,
-            66.0,
-            72.5
+            127.0,
+            71.99,
+            62.0
           ],
           "bed_220mm": "straight",
-          "volume_cm3": 40.31,
+          "volume_cm3": 76.21,
           "pass": true
         },
         "04_L2_upper_arm.stl": {
           "watertight": true,
           "components": 1,
           "extents_mm": [
-            241.99,
+            264.0,
             39.5,
             8.0
           ],
-          "bed_220mm": "diagonal_45deg (199mm)",
-          "volume_cm3": 52.94,
+          "bed_220mm": "diagonal_45deg (215mm)",
+          "volume_cm3": 55.78,
           "pass": true
         },
         "05_L3_elbow_bracket.stl": {
@@ -822,6 +993,18 @@
           "bed_220mm": "straight",
           "volume_cm3": 272.22,
           "pass": true
+        },
+        "11_band_spool.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            12.0,
+            12.0,
+            15.5
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 0.92,
+          "pass": true
         }
       },
       "kinematic_checks": {
@@ -872,6 +1055,12 @@
           "target": 26.0,
           "err": 0.0,
           "pass": true
+        },
+        "J1_ring_clearance": {
+          "meas": 0.2,
+          "target": 0.2,
+          "err": 0.0,
+          "pass": true
         }
       },
       "screwdriver_access": {
@@ -914,19 +1103,58 @@
       "collision_checks": {
         "home_pose": [],
         "J1_360": [],
-        "J2_360": [],
+        "J2_usable_-210_to_+40": [],
         "J3_360": [],
         "J4_360": [],
         "J5_360": [],
         "J6_360": [],
-        "Trigger_squeeze": []
+        "Trigger_squeeze": [],
+        "cable_grooves": []
       },
       "static_moments": {
-        "moving_mass_g": 277.5,
-        "j1_overturning_nm": 0.692,
-        "j2_root_nm": 0.675
+        "moving_mass_g": 309.4,
+        "j1_overturning_nm": 0.709,
+        "j2_root_nm": 0.675,
+        "xl330_m288_stall_nm_at_5v": 0.52
       },
-      "pass": true
+      "pass": true,
+      "j2_first_contact_deg_below_horizontal": 47,
+      "j2_bands": {
+        "moment_per_band_nm": {
+          "0": 0.067,
+          "30": 0.106,
+          "60": 0.114,
+          "90": 0.092,
+          "120": 0.047
+        },
+        "pull_per_band_n": {
+          "0": 2.6,
+          "30": 3.8,
+          "60": 4.8,
+          "90": 5.6,
+          "130": 6.1
+        },
+        "mean_abs_j2_moment_nm_by_band_count": {
+          "flat": [
+            0.478,
+            0.38,
+            0.282,
+            0.19,
+            0.124,
+            0.115,
+            0.154
+          ],
+          "wedge_30deg": [
+            0.307,
+            0.236,
+            0.192,
+            0.181,
+            0.203,
+            0.254,
+            0.323
+          ]
+        }
+      }
     }
   },
   "overall_pass": true
