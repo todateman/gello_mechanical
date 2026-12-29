@@ -1,0 +1,28 @@
+﻿No,対象機種,カテゴリ,品名・型番,仕様・備考,単腕数量,双腕数量,購入区分,参考SKU・ファイル,入手先,入手先URL,代替URL,調達メモ（2026-12確認）
+E-01,全4機種共通,電装・サーボ,DYNAMIXEL XL330-M288-T,J1-J6関節用(ID 1-6)。5V定格。ホーン・M2x6x6・M2x8x10・180mmケーブル付属,6,12,購入,ROBOTIS 902-0163-000,ROBOTIS e-Shop（日本公式）,https://e-shop.robotis.co.jp/product.php?id=417,https://www.rt-shop.jp/index.php?main_page=product_info&products_id=3903 / https://www.besttechnology.co.jp/modules/onlineshop/index.php?fct=photo&p=280,"税込4,070円/個。公式は在庫切れ表示のことがあるため、代替のアールティ／ベストテクノロジーも確認"
+E-02,全4機種共通,電装・サーボ,DYNAMIXEL XL330-M077-T,グリッパー用(ID 7)。5V定格・低ギア比。ホーン・M2ネジ・180mmケーブル付属,1,2,購入,ROBOTIS 902-0162-000,ROBOTIS e-Shop（日本公式）,https://e-shop.robotis.co.jp/product.php?id=416,https://en.robotis.com/shop_en/item.php?it_id=902-0162-000,"税込4,070円/個"
+E-03,全4機種共通,電装・通信,U2D2,USB-TTL通信変換アダプタ(代替: OpenRB-150)。2025年8月以降ロットはUSB Type-C・USBケーブル同梱,1,2,購入,ROBOTIS 902-0132-000,ROBOTIS e-Shop（日本公式）,https://e-shop.robotis.co.jp/product.php?id=190,https://en.robotis.com/shop_en/item.php?it_id=902-0132-000,"税込6,963円"
+E-04,全4機種共通,電装・電源,U2D2 Power Hub Board Set,TTL電源分配ハブ基板(OpenRB-150使用時は不要)。DCジャックφ5.5×2.5mmセンタープラス。X3P/X4P 100mm各1本同梱,1,2,購入,ROBOTIS 902-0145-001,ROBOTIS e-Shop（日本公式）,https://e-shop.robotis.co.jp/product.php?id=325,https://en.robotis.com/shop_en/item.php?it_id=902-0145-001,"税込4,180円。旧記載の902-0146-000はDYNAMIXEL Shieldの品番のため訂正"
+E-05,全4機種共通,電装・配線,Robot Cable-X3P 240mm 10pcs (JST-JST),L2(184.5-213mm)およびL4(162-193.5mm)延長用(全機種必須)。180mmでは長さ不足。10本入1袋で双腕分まで足りる,2,4,購入,ROBOTIS 903-0250-000 / ベストテクノロジー BTX102,ベストテクノロジー,https://www.besttechnology.co.jp/modules/onlineshop/index.php?fct=photo&p=217,https://www.generationrobots.com/en/404296-cable-3-pins-for-dynamixel-x-series-300-mm.html,"税込2,640円/10本。ROBOTIS日本公式では販売終了のため、ベストテクノロジーの在庫を注文前に確認。入手できない場合は代替URLの300mm互換品"
+E-06,全4機種共通,電装・電源,DC 5V 3A 安定化ACアダプタ,DC5V 3A。φ5.5×2.1mmセンタープラス品の場合はE-08変換ケーブルを併用(PHBのDCジャックは内径2.5mm)。φ5.5×2.5mm品なら変換不要(厳守:12V接続禁止),1,2,購入,秋月電子 AD-D50P300 (販売コード108311),秋月電子通商,https://akizukidenshi.com/catalog/g/g108311/,,"税込1,100円。5.5×2.1mmプラグのため、E-08と組み合わせて使う"
+E-07,全4機種共通,電装・配線,USB-A – USB Type-C データ通信ケーブル,PC-U2D2接続用(1-2m・USB2.0データ対応品)。U2D2に同梱されるため予備用。旧ロット(Micro-B)のU2D2ならMicro-Bケーブル,1,2,U2D2同梱(予備は任意),U2D2付属品 / 予備例: エレコム MPA-ACECAN10BK,（U2D2に同梱）,https://www.elecom.co.jp/products/MPA-ACECAN10BK.html,,通常は購入不要。URLはメーカーページ
+E-08,全4機種共通,電装・電源,DCプラグ変換ケーブル φ5.5×2.1mm(メス)→φ5.5×2.5mm(オス),E-06(5.5×2.1mm)をU2D2 PHBのDCジャック(内径2.5mm)に接続するため。極性センタープラスのまま変換されること,1,2,購入(E-06が2.1mm品の場合),モノタロウ 07811593,モノタロウ,https://www.monotaro.com/g/07811593/,,5.5×2.5mmへの変換品を選択。E-06を内径2.5mm品にする場合は不要
+H-01,全4機種共通,締結部品,PHS M2x6 TAP なべタッピングネジ,ホーン固定用(7箇所x4本=28本)。XL330に42本/腕同梱,28,56,サーボ同梱,XL330付属品,（XL330に同梱）,,,XL330 1個にM2×6が6本同梱（7個で42本）。購入不要
+H-02,全4機種共通,締結部品,PHS M2x8 TAP なべタッピングネジ,モータ背面固定用(7箇所x4本=28本)。XL330に70本/腕同梱,28,56,サーボ同梱,XL330付属品,（XL330に同梱）,,,XL330 1個にM2×8が10本同梱（7個で70本）。購入不要
+H-03,全4機種共通,締結部品,M3x10 六角穴付キャップボルト,02_j1_support_ring固定用(底面突出なし長さ10mm指定),4,8,購入,ISO 4762 M3x10,モノタロウ,https://www.monotaro.com/p/0552/0925/,,大阪魂 M3×10 六角穴付ボルト（SCM435/ユニクローム）58本入 税込901円
+H-04,全4機種共通,締結部品,M3 六角ナット,01_base底面ナットポケット用(対辺5.5mm),4,8,購入,JIS/ISO M3ナット,モノタロウ,https://www.monotaro.com/g/08060690/,,エスコ EA949LS-103A（M3・対辺5.5mm・10個入 税込193円）を選択
+H-05,全4機種共通,締結部品,M5x25 六角穴付キャップボルト,01_baseと10_wedge_30deg締結用(傾斜使用時),4,8,購入(任意),ISO 4762 M5x25,モノタロウ,https://www.monotaro.com/p/0552/2361/,,大阪魂 六角穴付ボルト（SUS304）。リンク先はM5×30のため、首下長25mmのバリエーションを選択
+H-06,全4機種共通,締結部品,M5 六角ナット,10_wedge_30deg傾斜面裏ナットポケット用(対辺8.0mm),4,8,購入(任意),JIS/ISO M5ナット,モノタロウ,https://www.monotaro.com/g/08060690/,,エスコ EA949LS-105A（M5・対辺8mm・10個入 税込220円）を選択
+H-07,全4機種共通,締結部品,M5 平ワッシャ,01_base上面M5座面保護用(傾斜使用時),4,8,購入(任意),JIS M5平ワッシャ,モノタロウ,https://www.monotaro.com/s/q-%E5%B9%B3%E3%83%AF%E3%83%83%E3%82%B7%E3%83%A3%E3%83%BC%20M5%20%E3%82%B9%E3%83%86%E3%83%B3%E3%83%AC%E3%82%B9/,,リンクは検索結果ページ。少量パック（大阪魂「平ワッシャー ステンレス 袋入り」など）のM5を選択
+H-08,全4機種共通,固定具,Cクランプ/Fクランプ または 卓上M5ボルト,ベースまたはウェッジの机固定用(開口50mm以上),2,4,購入,市販品,ミスミ,https://jp.misumi-ec.com/vona2/detail/223013874279/,,Cクランプ（鋼板製）の最大口開き50mmを選択。机の天板厚＋ベース厚（ウェッジ使用時はその厚み）が口開きに収まるか確認
+H-09,全4機種共通,ばね・ゴム,トリガー戻し用 小型引張ばね または 輪ゴム,自由長15-18mm・弱め(開19.7mm->握26.0mm),1,2,購入,市販品,ミスミ,https://jp.misumi-ec.com/vona2/detail/110311022039/,,エコノミーシリーズ 引張りばね（極軽荷重）。自由長15〜18mmの型番から選定。輪ゴム（H-10と共用）でも代用できる
+H-10,全4機種共通,ばね・ゴム,重力補償用 輪ゴム または シリコンバンド,J2(L1-L2)・J3(L2-L3)ピン掛け用(折径40-60mm),4,8,購入,市販品,ミスミ,https://jp.misumi-ec.com/vona2/detail/223000860270/,,共和 オーバンド #16（折径60mm・680本入）。張力が合わなければ番手を変更
+H-11,全4機種共通,配線材,ナイロン結束バンド 2.5x100mm,U2D2固定およびL2/L4ケーブル固定用,10,20,購入,市販品,ミスミ,https://jp.misumi-ec.com/vona2/detail/222005919640/,,TRUSCO TRCVR-100OD（2.5×100mm・100本入）
+C-01,全4機種共通,3Dプリント(共通),01_base,160.0x100.0x8.0mm / 123.8cm3 / 約100g,1,2,3Dプリント,stl_models/common/01_base.stl,,,,3Dプリント品（購入不要）
+C-02,全4機種共通,3Dプリント(共通),02_j1_support_ring,83.0x83.0x25.9mm / 19.2cm3 / 約16g,1,2,3Dプリント,stl_models/common/02_j1_support_ring.stl,,,,3Dプリント品（購入不要）
+C-03,全4機種共通,3Dプリント(共通),08_gripper_handle,42.0x104.5x43.5mm / 41.7cm3 / 約34g,1,2,3Dプリント,stl_models/common/08_gripper_handle.stl,,,,3Dプリント品（購入不要）
+C-04,全4機種共通,3Dプリント(共通),09_gripper_trigger,29.5x60.0x15.0mm / 6.1cm3 / 約5g,1,2,3Dプリント,stl_models/common/09_gripper_trigger.stl,,,,3Dプリント品（購入不要）
+C-05,全4機種共通,3Dプリント(共通),10_wedge_30deg,160.0x126.6x62.0mm / 272.2cm3 / 約219g (任意),1,2,3Dプリント(任意),stl_models/common/10_wedge_30deg.stl,,,,3Dプリント品（購入不要）
+L5-01,CRX-5iA (α=0.45),3Dプリント(機種別),03_L1..07_L5 (5点),L2=213.5mm / 計169.3cm3 / 約136g (220mmベッドそのままOK),1式,2式,3Dプリント,stl_models/crx5ia/,,,,3Dプリント品（購入不要）
+L10-01,CRX-10iA (α=0.35),3Dプリント(機種別),03_L1..07_L5 (5点),L2=218.0mm / 計166.5cm3 / 約134g (220mmベッドそのままOK),1式,2式,3Dプリント,stl_models/crx10ia/,,,,3Dプリント品（購入不要）
+L10L-01,CRX-10iA/L & CRX-20iA/L (α=0.30),3Dプリント(機種別),03_L1..07_L5 (5点),L2=242.0mm / 計162.3cm3 / 約131g (220mmベッドはL2を45度斜め配置),1式,2式,3Dプリント,stl_models/crx10ia_l_and_20ia_l/,,,,3Dプリント品（購入不要）
