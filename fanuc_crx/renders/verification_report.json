@@ -1,0 +1,933 @@
+{
+  "models": {
+    "crx5ia": {
+      "model": "crx5ia",
+      "display_name": "CRX-5iA (CRX/5-10A)",
+      "link_group": "crx5ia",
+      "alpha": 0.45,
+      "reach_mm": 447.09,
+      "mesh_checks": {
+        "01_base.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            160.0,
+            100.0,
+            8.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 123.81,
+          "pass": true
+        },
+        "02_j1_support_ring.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            83.0,
+            83.0,
+            25.9
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 19.22,
+          "pass": true
+        },
+        "03_L1_shoulder_column.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            65.98,
+            66.0,
+            82.25
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 42.99,
+          "pass": true
+        },
+        "04_L2_upper_arm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            213.49,
+            39.5,
+            8.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 46.33,
+          "pass": true
+        },
+        "05_L3_elbow_bracket.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            53.0,
+            32.5,
+            39.5
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 16.03,
+          "pass": true
+        },
+        "06_L4_forearm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            37.5,
+            164.0,
+            29.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 41.71,
+          "pass": true
+        },
+        "07_L5_wrist_offset.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            60.5,
+            53.75,
+            29.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 22.35,
+          "pass": true
+        },
+        "08_gripper_handle.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            42.0,
+            104.5,
+            43.5
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 41.74,
+          "pass": true
+        },
+        "09_gripper_trigger.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            29.5,
+            60.0,
+            15.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 6.14,
+          "pass": true
+        },
+        "10_wedge_30deg.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            160.0,
+            126.6,
+            62.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 272.22,
+          "pass": true
+        }
+      },
+      "kinematic_checks": {
+        "l_base": {
+          "meas": 83.25,
+          "target": 83.25,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_1": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_2": {
+          "meas": 184.5,
+          "target": 184.5,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_3": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_4": {
+          "meas": 193.5,
+          "target": 193.5,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_5 (-X offset)": {
+          "meas": 58.5,
+          "target": 58.5,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_6": {
+          "meas": 65.25,
+          "target": 65.25,
+          "err": 0.0,
+          "pass": true
+        },
+        "J1_horn_y": {
+          "meas": 26.0,
+          "target": 26.0,
+          "err": 0.0,
+          "pass": true
+        }
+      },
+      "screwdriver_access": {
+        "J1": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J2": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J3": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J4": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J5": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J6": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "GRIP": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        }
+      },
+      "collision_checks": {
+        "home_pose": [],
+        "J1_360": [],
+        "J2_360": [],
+        "J3_360": [],
+        "J4_360": [],
+        "J5_360": [],
+        "J6_360": [],
+        "Trigger_squeeze": []
+      },
+      "static_moments": {
+        "moving_mass_g": 283.1,
+        "j1_overturning_nm": 0.712,
+        "j2_root_nm": 0.694
+      },
+      "pass": true
+    },
+    "crx10ia": {
+      "model": "crx10ia",
+      "display_name": "CRX-10iA (CRX/10-12A)",
+      "link_group": "crx10ia",
+      "alpha": 0.35,
+      "reach_mm": 437.16,
+      "mesh_checks": {
+        "01_base.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            160.0,
+            100.0,
+            8.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 123.81,
+          "pass": true
+        },
+        "02_j1_support_ring.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            83.0,
+            83.0,
+            25.9
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 19.22,
+          "pass": true
+        },
+        "03_L1_shoulder_column.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            65.98,
+            66.0,
+            84.75
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 43.57,
+          "pass": true
+        },
+        "04_L2_upper_arm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            217.99,
+            39.5,
+            8.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 47.37,
+          "pass": true
+        },
+        "05_L3_elbow_bracket.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            53.0,
+            32.5,
+            39.5
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 16.03,
+          "pass": true
+        },
+        "06_L4_forearm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            37.5,
+            159.5,
+            29.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 40.67,
+          "pass": true
+        },
+        "07_L5_wrist_offset.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            54.5,
+            44.5,
+            29.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 18.81,
+          "pass": true
+        },
+        "08_gripper_handle.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            42.0,
+            104.5,
+            43.5
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 41.74,
+          "pass": true
+        },
+        "09_gripper_trigger.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            29.5,
+            60.0,
+            15.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 6.14,
+          "pass": true
+        },
+        "10_wedge_30deg.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            160.0,
+            126.6,
+            62.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 272.22,
+          "pass": true
+        }
+      },
+      "kinematic_checks": {
+        "l_base": {
+          "meas": 85.75,
+          "target": 85.75,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_1": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_2": {
+          "meas": 189.0,
+          "target": 189.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_3": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_4": {
+          "meas": 189.0,
+          "target": 189.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_5 (-X offset)": {
+          "meas": 52.5,
+          "target": 52.5,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_6": {
+          "meas": 56.0,
+          "target": 56.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "J1_horn_y": {
+          "meas": 26.0,
+          "target": 26.0,
+          "err": 0.0,
+          "pass": true
+        }
+      },
+      "screwdriver_access": {
+        "J1": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J2": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J3": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J4": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J5": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J6": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "GRIP": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        }
+      },
+      "collision_checks": {
+        "home_pose": [],
+        "J1_360": [],
+        "J2_360": [],
+        "J3_360": [],
+        "J4_360": [],
+        "J5_360": [],
+        "J6_360": [],
+        "Trigger_squeeze": []
+      },
+      "static_moments": {
+        "moving_mass_g": 280.8,
+        "j1_overturning_nm": 0.694,
+        "j2_root_nm": 0.677
+      },
+      "pass": true
+    },
+    "crx10ia_l": {
+      "model": "crx10ia_l",
+      "display_name": "CRX-10iA/L (CRX/10-14A)",
+      "link_group": "crx10ia_l_and_20ia_l",
+      "alpha": 0.3,
+      "reach_mm": 425.39,
+      "mesh_checks": {
+        "01_base.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            160.0,
+            100.0,
+            8.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 123.81,
+          "pass": true
+        },
+        "02_j1_support_ring.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            83.0,
+            83.0,
+            25.9
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 19.22,
+          "pass": true
+        },
+        "03_L1_shoulder_column.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            65.98,
+            66.0,
+            72.5
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 40.31,
+          "pass": true
+        },
+        "04_L2_upper_arm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            241.99,
+            39.5,
+            8.0
+          ],
+          "bed_220mm": "diagonal_45deg (199mm)",
+          "volume_cm3": 52.94,
+          "pass": true
+        },
+        "05_L3_elbow_bracket.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            53.0,
+            32.5,
+            39.5
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 16.03,
+          "pass": true
+        },
+        "06_L4_forearm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            37.5,
+            132.5,
+            29.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 34.4,
+          "pass": true
+        },
+        "07_L5_wrist_offset.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            62.0,
+            36.5,
+            29.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 18.69,
+          "pass": true
+        },
+        "08_gripper_handle.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            42.0,
+            104.5,
+            43.5
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 41.74,
+          "pass": true
+        },
+        "09_gripper_trigger.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            29.5,
+            60.0,
+            15.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 6.14,
+          "pass": true
+        },
+        "10_wedge_30deg.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            160.0,
+            126.6,
+            62.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 272.22,
+          "pass": true
+        }
+      },
+      "kinematic_checks": {
+        "l_base": {
+          "meas": 73.5,
+          "target": 73.5,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_1": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_2": {
+          "meas": 213.0,
+          "target": 213.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_3": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_4": {
+          "meas": 162.0,
+          "target": 162.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_5 (-X offset)": {
+          "meas": 45.0,
+          "target": 45.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_6": {
+          "meas": 48.0,
+          "target": 48.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "J1_horn_y": {
+          "meas": 26.0,
+          "target": 26.0,
+          "err": 0.0,
+          "pass": true
+        }
+      },
+      "screwdriver_access": {
+        "J1": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J2": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J3": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J4": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J5": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J6": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "GRIP": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        }
+      },
+      "collision_checks": {
+        "home_pose": [],
+        "J1_360": [],
+        "J2_360": [],
+        "J3_360": [],
+        "J4_360": [],
+        "J5_360": [],
+        "J6_360": [],
+        "Trigger_squeeze": []
+      },
+      "static_moments": {
+        "moving_mass_g": 277.5,
+        "j1_overturning_nm": 0.692,
+        "j2_root_nm": 0.675
+      },
+      "pass": true
+    },
+    "crx20ia_l": {
+      "model": "crx20ia_l",
+      "display_name": "CRX-20iA/L (CRX/20-14A)",
+      "link_group": "crx10ia_l_and_20ia_l",
+      "alpha": 0.3,
+      "reach_mm": 425.39,
+      "mesh_checks": {
+        "01_base.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            160.0,
+            100.0,
+            8.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 123.81,
+          "pass": true
+        },
+        "02_j1_support_ring.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            83.0,
+            83.0,
+            25.9
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 19.22,
+          "pass": true
+        },
+        "03_L1_shoulder_column.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            65.98,
+            66.0,
+            72.5
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 40.31,
+          "pass": true
+        },
+        "04_L2_upper_arm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            241.99,
+            39.5,
+            8.0
+          ],
+          "bed_220mm": "diagonal_45deg (199mm)",
+          "volume_cm3": 52.94,
+          "pass": true
+        },
+        "05_L3_elbow_bracket.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            53.0,
+            32.5,
+            39.5
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 16.03,
+          "pass": true
+        },
+        "06_L4_forearm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            37.5,
+            132.5,
+            29.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 34.4,
+          "pass": true
+        },
+        "07_L5_wrist_offset.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            62.0,
+            36.5,
+            29.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 18.69,
+          "pass": true
+        },
+        "08_gripper_handle.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            42.0,
+            104.5,
+            43.5
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 41.74,
+          "pass": true
+        },
+        "09_gripper_trigger.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            29.5,
+            60.0,
+            15.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 6.14,
+          "pass": true
+        },
+        "10_wedge_30deg.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            160.0,
+            126.6,
+            62.0
+          ],
+          "bed_220mm": "straight",
+          "volume_cm3": 272.22,
+          "pass": true
+        }
+      },
+      "kinematic_checks": {
+        "l_base": {
+          "meas": 73.5,
+          "target": 73.5,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_1": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_2": {
+          "meas": 213.0,
+          "target": 213.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_3": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_4": {
+          "meas": 162.0,
+          "target": 162.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_5 (-X offset)": {
+          "meas": 45.0,
+          "target": 45.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_6": {
+          "meas": 48.0,
+          "target": 48.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "J1_horn_y": {
+          "meas": 26.0,
+          "target": 26.0,
+          "err": 0.0,
+          "pass": true
+        }
+      },
+      "screwdriver_access": {
+        "J1": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J2": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J3": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J4": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J5": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J6": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "GRIP": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        }
+      },
+      "collision_checks": {
+        "home_pose": [],
+        "J1_360": [],
+        "J2_360": [],
+        "J3_360": [],
+        "J4_360": [],
+        "J5_360": [],
+        "J6_360": [],
+        "Trigger_squeeze": []
+      },
+      "static_moments": {
+        "moving_mass_g": 277.5,
+        "j1_overturning_nm": 0.692,
+        "j2_root_nm": 0.675
+      },
+      "pass": true
+    }
+  },
+  "overall_pass": true
+}

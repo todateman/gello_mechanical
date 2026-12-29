@@ -14,7 +14,7 @@ And 5 from community contributions:
  * Lite6 (from uFactory). The lite6 design is contributed from [EL2031watson](https://twitter.com/EL2031watson). See the instructions [here](./lite6/README.md).
  * AR4 (from [Annin Robotics](https://www.anninrobotics.com/)) contributed by [@adob](https://github.com/adob). See instructions [here](./ar4/README.md).
  * FR3 and FR3 Duo (from and contributed by [Franka Robotics](https://franka.de)). See instructions [here](./franka_fr3/README.md)
- * CRX-10/12A (from [FANUC](https://www.fanuc.co.jp/)). Derived from the UR5 design. See instructions [here](./crx10-12a/README.md).
+ * CRX series: CRX-5iA, 10iA, 10iA/L and 20iA/L (from [FANUC](https://www.fanuc.co.jp/)). See instructions [here](./fanuc_crx/README.md).
 
 
 Each robot has its own folder, with its own robot specific parts. The gripper files are in its own folder, which is shared across robots.
@@ -27,7 +27,7 @@ The stls can be printed directly. See the assembly instructions for more detaile
  * `yam`: contains YAM (Yet Another Manipulator) specific parts
  * `lite6`: contains Lite6 specific parts and instructions.
  * `ar4`: contains AR4 specific parts
- * `crx10-12a`: contains FANUC CRX-10/12A specific parts and instructions
+ * `fanuc_crx`: contains FANUC CRX series specific parts and instructions. It has its own gripper parts.
  * `gripper`: contains the parts for the gripper, which is also shared across robots
 
 ## Bill of Materials (BOM) and Assembly Instructions
