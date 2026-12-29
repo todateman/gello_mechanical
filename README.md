@@ -14,7 +14,7 @@ And 5 from community contributions:
  * Lite6 (from uFactory). The lite6 design is contributed from [EL2031watson](https://twitter.com/EL2031watson). See the instructions [here](./lite6/README.md).
  * AR4 (from [Annin Robotics](https://www.anninrobotics.com/)) contributed by [@adob](https://github.com/adob). See instructions [here](./ar4/README.md).
  * FR3 and FR3 Duo (from and contributed by [Franka Robotics](https://franka.de)). See instructions [here](./franka_fr3/README.md)
- * CRX series: CRX-5iA, 10iA, 10iA/L and 20iA/L (from [FANUC](https://www.fanuc.co.jp/)). See instructions [here](./fanuc_crx/README.md).
+ * CRX series: CRX-5iA, 10iA, 10iA/L and 20iA/L (from [FANUC](https://www.fanuc.co.jp/)). See instructions [here](./fanuc_crx/README.md). There is also a version with FEETECH STS3215 servos [here](./fanuc_crx_sts3215/README.md).
 
 
 Each robot has its own folder, with its own robot specific parts. The gripper files are in its own folder, which is shared across robots.
@@ -28,6 +28,7 @@ The stls can be printed directly. See the assembly instructions for more detaile
  * `lite6`: contains Lite6 specific parts and instructions.
  * `ar4`: contains AR4 specific parts
  * `fanuc_crx`: contains FANUC CRX series specific parts and instructions. It has its own gripper parts.
+ * `fanuc_crx_sts3215`: the CRX series parts redesigned for FEETECH STS3215 servos instead of DYNAMIXEL XL330. It has its own gripper parts.
  * `gripper`: contains the parts for the gripper, which is also shared across robots
 
 ## Bill of Materials (BOM) and Assembly Instructions

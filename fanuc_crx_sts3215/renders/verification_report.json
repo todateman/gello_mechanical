@@ -1,0 +1,1078 @@
+{
+  "servo": "FEETECH STS3215",
+  "models": {
+    "crx5ia": {
+      "model": "crx5ia",
+      "servo": "FEETECH STS3215",
+      "alpha": 0.45,
+      "reach_mm": 447.09,
+      "mesh_checks": {
+        "01_base.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            190.0,
+            130.0,
+            9.0
+          ],
+          "volume_cm3": 208.39,
+          "pass": true
+        },
+        "02_j1_support_ring.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            111.97,
+            111.97,
+            34.5
+          ],
+          "volume_cm3": 35.02,
+          "pass": true
+        },
+        "03_L1_shoulder_column.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            158.0,
+            91.98,
+            87.85
+          ],
+          "volume_cm3": 142.56,
+          "pass": true
+        },
+        "04_L2_upper_arm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            239.14,
+            47.5,
+            9.0
+          ],
+          "volume_cm3": 66.95,
+          "pass": true
+        },
+        "05_L3_elbow_bracket.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            73.2,
+            38.39,
+            47.5
+          ],
+          "volume_cm3": 28.15,
+          "pass": true
+        },
+        "06_L4_forearm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            46.99,
+            156.49,
+            36.0
+          ],
+          "volume_cm3": 56.62,
+          "pass": true
+        },
+        "07_L5_wrist_offset.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            83.1,
+            48.64,
+            36.0
+          ],
+          "volume_cm3": 34.54,
+          "pass": true
+        },
+        "08_gripper_handle.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            46.0,
+            116.5,
+            54.1
+          ],
+          "volume_cm3": 61.87,
+          "pass": true
+        },
+        "09_gripper_trigger.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            33.5,
+            69.5,
+            16.5
+          ],
+          "volume_cm3": 8.8,
+          "pass": true
+        },
+        "10_wedge_30deg.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            190.0,
+            152.58,
+            77.0
+          ],
+          "volume_cm3": 444.63,
+          "pass": true
+        },
+        "11_band_spool.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            12.0,
+            12.0,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "pass": true
+        }
+      },
+      "kinematic_checks": {
+        "l_base": {
+          "meas": 83.25,
+          "target": 83.25,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_1": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_2": {
+          "meas": 184.5,
+          "target": 184.5,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_3": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_4": {
+          "meas": 193.5,
+          "target": 193.5,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_5 (-X offset)": {
+          "meas": 58.5,
+          "target": 58.5,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_6": {
+          "meas": 65.25,
+          "target": 65.25,
+          "err": 0.0,
+          "pass": true
+        },
+        "J1_horn_y": {
+          "meas": 34.6,
+          "target": 34.6,
+          "err": 0.0,
+          "pass": true
+        },
+        "J1_ring_clearance": {
+          "meas": 0.1,
+          "target": 0.1,
+          "err": 0.0,
+          "pass": true
+        }
+      },
+      "screwdriver_access": {
+        "J1": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J2": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J3": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J4": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J5": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J6": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "GRIP": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        }
+      },
+      "collision_checks": {
+        "home_pose": [],
+        "J1_360": [],
+        "J2_usable_-210_to_+40": [],
+        "J3_360": [],
+        "J4_360": [],
+        "J5_360": [],
+        "J6_360": [],
+        "Trigger_squeeze": [],
+        "wedge_30deg": {
+          "inter_mm3": 0.0,
+          "m5_aligned": true
+        },
+        "cable_grooves_blocked_mm3": 0.0,
+        "trigger_spring_mm": {
+          "open": 21.7,
+          "squeezed": 28.9,
+          "delta": 7.2
+        }
+      },
+      "static_moments": {
+        "moving_mass_g": 652.8,
+        "j1_overturning_nm": 1.569,
+        "j2_root_nm": 1.482,
+        "sts3215_c001_stall_nm_at_7_4v": 1.91,
+        "j1_ring_load_n_at_r43mm": 36.5,
+        "j2_moment_per_band_nm": {
+          "0": 0.067,
+          "30": 0.108,
+          "60": 0.117,
+          "90": 0.095,
+          "120": 0.05
+        }
+      },
+      "pass": true
+    },
+    "crx10ia": {
+      "model": "crx10ia",
+      "servo": "FEETECH STS3215",
+      "alpha": 0.35,
+      "reach_mm": 437.16,
+      "mesh_checks": {
+        "01_base.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            190.0,
+            130.0,
+            9.0
+          ],
+          "volume_cm3": 208.39,
+          "pass": true
+        },
+        "02_j1_support_ring.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            111.97,
+            111.97,
+            34.5
+          ],
+          "volume_cm3": 35.02,
+          "pass": true
+        },
+        "03_L1_shoulder_column.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            158.0,
+            91.98,
+            90.35
+          ],
+          "volume_cm3": 145.33,
+          "pass": true
+        },
+        "04_L2_upper_arm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            245.99,
+            47.5,
+            9.0
+          ],
+          "volume_cm3": 68.89,
+          "pass": true
+        },
+        "05_L3_elbow_bracket.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            73.2,
+            38.39,
+            47.5
+          ],
+          "volume_cm3": 28.15,
+          "pass": true
+        },
+        "06_L4_forearm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            46.99,
+            151.99,
+            36.0
+          ],
+          "volume_cm3": 55.16,
+          "pass": true
+        },
+        "07_L5_wrist_offset.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            77.1,
+            39.39,
+            36.0
+          ],
+          "volume_cm3": 29.51,
+          "pass": true
+        },
+        "08_gripper_handle.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            46.0,
+            116.5,
+            54.1
+          ],
+          "volume_cm3": 61.87,
+          "pass": true
+        },
+        "09_gripper_trigger.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            33.5,
+            69.5,
+            16.5
+          ],
+          "volume_cm3": 8.8,
+          "pass": true
+        },
+        "10_wedge_30deg.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            190.0,
+            152.58,
+            77.0
+          ],
+          "volume_cm3": 444.63,
+          "pass": true
+        },
+        "11_band_spool.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            12.0,
+            12.0,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "pass": true
+        }
+      },
+      "kinematic_checks": {
+        "l_base": {
+          "meas": 85.75,
+          "target": 85.75,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_1": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_2": {
+          "meas": 189.0,
+          "target": 189.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_3": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_4": {
+          "meas": 189.0,
+          "target": 189.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_5 (-X offset)": {
+          "meas": 52.5,
+          "target": 52.5,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_6": {
+          "meas": 56.0,
+          "target": 56.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "J1_horn_y": {
+          "meas": 34.6,
+          "target": 34.6,
+          "err": 0.0,
+          "pass": true
+        },
+        "J1_ring_clearance": {
+          "meas": 0.1,
+          "target": 0.1,
+          "err": 0.0,
+          "pass": true
+        }
+      },
+      "screwdriver_access": {
+        "J1": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J2": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J3": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J4": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J5": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J6": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "GRIP": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        }
+      },
+      "collision_checks": {
+        "home_pose": [],
+        "J1_360": [],
+        "J2_usable_-210_to_+40": [],
+        "J3_360": [],
+        "J4_360": [],
+        "J5_360": [],
+        "J6_360": [],
+        "Trigger_squeeze": [],
+        "wedge_30deg": {
+          "inter_mm3": 0.0,
+          "m5_aligned": true
+        },
+        "cable_grooves_blocked_mm3": 0.0,
+        "trigger_spring_mm": {
+          "open": 21.7,
+          "squeezed": 28.9,
+          "delta": 7.2
+        }
+      },
+      "static_moments": {
+        "moving_mass_g": 651.3,
+        "j1_overturning_nm": 1.542,
+        "j2_root_nm": 1.455,
+        "sts3215_c001_stall_nm_at_7_4v": 1.91,
+        "j1_ring_load_n_at_r43mm": 35.9,
+        "j2_moment_per_band_nm": {
+          "0": 0.073,
+          "30": 0.12,
+          "60": 0.131,
+          "90": 0.108,
+          "120": 0.059
+        }
+      },
+      "pass": true
+    },
+    "crx10ia_l": {
+      "model": "crx10ia_l",
+      "servo": "FEETECH STS3215",
+      "alpha": 0.35,
+      "reach_mm": 496.28,
+      "mesh_checks": {
+        "01_base.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            190.0,
+            130.0,
+            9.0
+          ],
+          "volume_cm3": 208.39,
+          "pass": true
+        },
+        "02_j1_support_ring.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            111.97,
+            111.97,
+            34.5
+          ],
+          "volume_cm3": 35.02,
+          "pass": true
+        },
+        "03_L1_shoulder_column.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            158.0,
+            91.98,
+            90.35
+          ],
+          "volume_cm3": 145.33,
+          "pass": true
+        },
+        "04_L2_upper_arm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            305.49,
+            47.5,
+            9.0
+          ],
+          "volume_cm3": 88.17,
+          "pass": true
+        },
+        "04a_L2_upper_arm_splitA.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            181.25,
+            36.0,
+            9.0
+          ],
+          "volume_cm3": 46.38,
+          "pass": true
+        },
+        "04b_L2_upper_arm_splitB.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            160.24,
+            47.5,
+            9.0
+          ],
+          "volume_cm3": 41.26,
+          "pass": true
+        },
+        "05_L3_elbow_bracket.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            73.2,
+            38.39,
+            47.5
+          ],
+          "volume_cm3": 28.15,
+          "pass": true
+        },
+        "06_L4_forearm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            46.99,
+            151.99,
+            36.0
+          ],
+          "volume_cm3": 55.16,
+          "pass": true
+        },
+        "07_L5_wrist_offset.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            77.1,
+            39.39,
+            36.0
+          ],
+          "volume_cm3": 29.51,
+          "pass": true
+        },
+        "08_gripper_handle.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            46.0,
+            116.5,
+            54.1
+          ],
+          "volume_cm3": 61.87,
+          "pass": true
+        },
+        "09_gripper_trigger.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            33.5,
+            69.5,
+            16.5
+          ],
+          "volume_cm3": 8.8,
+          "pass": true
+        },
+        "10_wedge_30deg.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            190.0,
+            152.58,
+            77.0
+          ],
+          "volume_cm3": 444.63,
+          "pass": true
+        },
+        "11_band_spool.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            12.0,
+            12.0,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "pass": true
+        }
+      },
+      "kinematic_checks": {
+        "l_base": {
+          "meas": 85.75,
+          "target": 85.75,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_1": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_2": {
+          "meas": 248.5,
+          "target": 248.5,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_3": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_4": {
+          "meas": 189.0,
+          "target": 189.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_5 (-X offset)": {
+          "meas": 52.5,
+          "target": 52.5,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_6": {
+          "meas": 56.0,
+          "target": 56.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "J1_horn_y": {
+          "meas": 34.6,
+          "target": 34.6,
+          "err": 0.0,
+          "pass": true
+        },
+        "J1_ring_clearance": {
+          "meas": 0.1,
+          "target": 0.1,
+          "err": 0.0,
+          "pass": true
+        }
+      },
+      "screwdriver_access": {
+        "J1": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J2": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J3": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J4": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J5": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J6": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "GRIP": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        }
+      },
+      "collision_checks": {
+        "home_pose": [],
+        "J1_360": [],
+        "J2_usable_-210_to_+40": [],
+        "J3_360": [],
+        "J4_360": [],
+        "J5_360": [],
+        "J6_360": [],
+        "Trigger_squeeze": [],
+        "wedge_30deg": {
+          "inter_mm3": 0.0,
+          "m5_aligned": true
+        },
+        "cable_grooves_blocked_mm3": 0.0,
+        "trigger_spring_mm": {
+          "open": 21.7,
+          "squeezed": 28.9,
+          "delta": 7.2
+        }
+      },
+      "static_moments": {
+        "moving_mass_g": 666.9,
+        "j1_overturning_nm": 1.821,
+        "j2_root_nm": 1.735,
+        "sts3215_c001_stall_nm_at_7_4v": 1.91,
+        "j1_ring_load_n_at_r43mm": 42.4,
+        "j2_moment_per_band_nm": {
+          "0": 0.073,
+          "30": 0.12,
+          "60": 0.131,
+          "90": 0.108,
+          "120": 0.059
+        }
+      },
+      "pass": true
+    },
+    "crx20ia_l": {
+      "model": "crx20ia_l",
+      "servo": "FEETECH STS3215",
+      "alpha": 0.35,
+      "reach_mm": 496.28,
+      "mesh_checks": {
+        "01_base.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            190.0,
+            130.0,
+            9.0
+          ],
+          "volume_cm3": 208.39,
+          "pass": true
+        },
+        "02_j1_support_ring.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            111.97,
+            111.97,
+            34.5
+          ],
+          "volume_cm3": 35.02,
+          "pass": true
+        },
+        "03_L1_shoulder_column.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            158.0,
+            91.98,
+            90.35
+          ],
+          "volume_cm3": 145.33,
+          "pass": true
+        },
+        "04_L2_upper_arm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            305.49,
+            47.5,
+            9.0
+          ],
+          "volume_cm3": 88.17,
+          "pass": true
+        },
+        "04a_L2_upper_arm_splitA.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            181.25,
+            36.0,
+            9.0
+          ],
+          "volume_cm3": 46.38,
+          "pass": true
+        },
+        "04b_L2_upper_arm_splitB.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            160.24,
+            47.5,
+            9.0
+          ],
+          "volume_cm3": 41.26,
+          "pass": true
+        },
+        "05_L3_elbow_bracket.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            73.2,
+            38.39,
+            47.5
+          ],
+          "volume_cm3": 28.15,
+          "pass": true
+        },
+        "06_L4_forearm.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            46.99,
+            151.99,
+            36.0
+          ],
+          "volume_cm3": 55.16,
+          "pass": true
+        },
+        "07_L5_wrist_offset.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            77.1,
+            39.39,
+            36.0
+          ],
+          "volume_cm3": 29.51,
+          "pass": true
+        },
+        "08_gripper_handle.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            46.0,
+            116.5,
+            54.1
+          ],
+          "volume_cm3": 61.87,
+          "pass": true
+        },
+        "09_gripper_trigger.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            33.5,
+            69.5,
+            16.5
+          ],
+          "volume_cm3": 8.8,
+          "pass": true
+        },
+        "10_wedge_30deg.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            190.0,
+            152.58,
+            77.0
+          ],
+          "volume_cm3": 444.63,
+          "pass": true
+        },
+        "11_band_spool.stl": {
+          "watertight": true,
+          "components": 1,
+          "extents_mm": [
+            12.0,
+            12.0,
+            15.5
+          ],
+          "volume_cm3": 0.92,
+          "pass": true
+        }
+      },
+      "kinematic_checks": {
+        "l_base": {
+          "meas": 85.75,
+          "target": 85.75,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_1": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_2": {
+          "meas": 248.5,
+          "target": 248.5,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_3": {
+          "meas": 0.0,
+          "target": 0.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_4": {
+          "meas": 189.0,
+          "target": 189.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_5 (-X offset)": {
+          "meas": 52.5,
+          "target": 52.5,
+          "err": 0.0,
+          "pass": true
+        },
+        "l_6": {
+          "meas": 56.0,
+          "target": 56.0,
+          "err": 0.0,
+          "pass": true
+        },
+        "J1_horn_y": {
+          "meas": 34.6,
+          "target": 34.6,
+          "err": 0.0,
+          "pass": true
+        },
+        "J1_ring_clearance": {
+          "meas": 0.1,
+          "target": 0.1,
+          "err": 0.0,
+          "pass": true
+        }
+      },
+      "screwdriver_access": {
+        "J1": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J2": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J3": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J4": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J5": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "J6": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        },
+        "GRIP": {
+          "horn_ok": true,
+          "body_ok": true,
+          "details": []
+        }
+      },
+      "collision_checks": {
+        "home_pose": [],
+        "J1_360": [],
+        "J2_usable_-210_to_+40": [],
+        "J3_360": [],
+        "J4_360": [],
+        "J5_360": [],
+        "J6_360": [],
+        "Trigger_squeeze": [],
+        "wedge_30deg": {
+          "inter_mm3": 0.0,
+          "m5_aligned": true
+        },
+        "cable_grooves_blocked_mm3": 0.0,
+        "trigger_spring_mm": {
+          "open": 21.7,
+          "squeezed": 28.9,
+          "delta": 7.2
+        }
+      },
+      "static_moments": {
+        "moving_mass_g": 666.9,
+        "j1_overturning_nm": 1.821,
+        "j2_root_nm": 1.735,
+        "sts3215_c001_stall_nm_at_7_4v": 1.91,
+        "j1_ring_load_n_at_r43mm": 42.4,
+        "j2_moment_per_band_nm": {
+          "0": 0.073,
+          "30": 0.12,
+          "60": 0.131,
+          "90": 0.108,
+          "120": 0.059
+        }
+      },
+      "pass": true
+    }
+  },
+  "overall_pass": true
+}
